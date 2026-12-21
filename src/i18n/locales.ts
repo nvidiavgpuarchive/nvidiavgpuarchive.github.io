@@ -13,6 +13,7 @@ export const locales = [
   'ko',
   'ar',
   'hi',
+  'ru',
 ] as const
 export type Locale = (typeof locales)[number]
 

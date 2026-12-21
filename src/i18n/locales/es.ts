@@ -33,6 +33,7 @@ export const es = {
     ko: '한국어',
     ar: 'العربية',
     hi: 'हिन्दी',
+    ru: 'Русский',
   },
   common: {
     na: 'N/D',

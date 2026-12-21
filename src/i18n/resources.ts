@@ -8,6 +8,7 @@ import { hi } from './locales/hi'
 import { ja } from './locales/ja'
 import { ko } from './locales/ko'
 import { ptBR } from './locales/pt-BR'
+import { ru } from './locales/ru'
 import { zhHans } from './locales/zh-Hans'
 import { zhHant } from './locales/zh-Hant'
 
@@ -40,6 +41,9 @@ export const resources = {
   },
   'pt-BR': {
     translation: ptBR,
+  },
+  ru: {
+    translation: ru,
   },
   'zh-Hans': {
     translation: zhHans,
