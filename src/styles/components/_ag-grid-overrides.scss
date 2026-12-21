@@ -70,27 +70,24 @@
     white-space: nowrap;
   }
 
+  // In AG Grid 37 the cell itself is .ag-cell-value. It must stay a block:
+  // in a flex box the text is an anonymous item that text-overflow doesn't
+  // reach, so it was cut off without "...". AG Grid's line height centres it.
   .ag-cell-value {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    width: 100%;
+    display: block;
     min-width: 0;
-    max-width: 100%;
     overflow: hidden;
     text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ag-cell[col-id='actions'],
-  .ag-cell[col-id='actions'] .ag-cell-value {
+  .ag-cell[col-id='actions'] {
+    display: flex;
+    align-items: center;
+    padding-inline-start: 0;
     overflow: visible;
     text-overflow: clip;
-  }
-
-  .ag-cell[col-id='actions'] {
-    padding-inline-start: 0;
   }
 
   .ag-row {

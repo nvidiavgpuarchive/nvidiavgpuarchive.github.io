@@ -1,0 +1,103 @@
+// The archive contents as a foldable folder tree (ui/zip-tree.tsx).
+
+.details-section > .zip-tree {
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-soft);
+}
+
+.zip-tree {
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  list-style: none;
+
+  // Nested folders are indented under their parent's name.
+  & & {
+    padding-inline-start: 18px;
+  }
+
+  li {
+    min-width: max-content;
+  }
+
+  summary,
+  .zip-tree__file {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: #ececec;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--chip-blue);
+      outline-offset: -2px;
+    }
+  }
+
+  // Files line up with folder names: past the chevron's width.
+  .zip-tree__file {
+    padding-inline-start: 23px;
+  }
+}
+
+.zip-tree__chevron {
+  flex: 0 0 auto;
+  color: var(--text-subtle);
+  transition: transform var(--motion-fast);
+
+  details[open] > summary > & {
+    transform: rotate(90deg);
+  }
+
+  [dir='rtl'] details:not([open]) > summary > & {
+    transform: scaleX(-1);
+  }
+}
+
+.zip-tree__icon {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+
+  &--closed,
+  &--open {
+    color: #c99a2e;
+  }
+
+  details[open] > summary > &--closed,
+  details:not([open]) > summary > &--open {
+    display: none;
+  }
+}
+
+.zip-tree__count {
+  color: var(--text-subtle);
+
+  &::before {
+    content: '(';
+  }
+
+  &::after {
+    content: ')';
+  }
+}
