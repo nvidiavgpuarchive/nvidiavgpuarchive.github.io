@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { LoadProgress } from '../data/load-dump'
+import type { LoadProgress } from '../data/load-data'
 
 type LoadingDialogProps = {
   onDismiss: () => void
@@ -22,30 +22,13 @@ const formatBytes = (bytes: number) => {
 const progressLabel = (
   progress: LoadProgress,
   t: (key: string, options?: Record<string, string>) => string,
-) => {
-  if (progress.phase === 'metadata') {
-    return t('loading.loadingDump')
-  }
-
-  if (progress.phase === 'requesting') {
-    return t('loading.requestingDump')
-  }
-
-  if (progress.phase === 'parsing') {
-    return t('loading.parsingDump')
-  }
-
-  if (progress.total) {
-    return t('loading.loadingDumpBytes', {
-      loaded: formatBytes(progress.loaded),
-      total: formatBytes(progress.total),
-    })
-  }
-
-  return t('loading.loadingDumpLoaded', {
-    loaded: formatBytes(progress.loaded),
-  })
-}
+) =>
+  progress.phase === 'parsing'
+    ? t('loading.parsingDump')
+    : t('loading.loadingDumpBytes', {
+        loaded: formatBytes(progress.loaded),
+        total: formatBytes(progress.total),
+      })
 
 export function LoadingDialog({ onDismiss, progress }: LoadingDialogProps) {
   const { t } = useTranslation()

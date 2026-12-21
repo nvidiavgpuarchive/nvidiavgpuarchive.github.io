@@ -1,3 +1,4 @@
 /// <reference types="vite/client" />
 
-declare const __APP_BUILD_TIMESTAMP__: number
+// Size of src/generated/downloads.json, for the loading progress bar (vite.config.ts).
+declare const __DATA_FILE_BYTES__: number

@@ -1,5 +1,8 @@
+// dump.json, as nvidiavgpuarchive/index publishes it (only the parts read here).
+
 export type EntryMeta = {
   checksumFormat?: string
+  category?: string
   description?: string
   downloadId?: string
   downloadType?: string
@@ -11,8 +14,7 @@ export type EntryMeta = {
   productName?: string
   releaseDate?: string
   version?: string
-  category?: string
-} & Record<string, unknown>
+}
 
 export type EntryFile = {
   size?: number
@@ -22,12 +24,13 @@ export type EntryFile = {
   sha256?: string
   sha512?: string
   blake2b?: string
-  zip_content?: string[] | string
-} & Record<string, unknown>
+}
 
 export type ArchiveMeta = {
+  // HTML; for zip files it ends with the zip's file listing in <pre><code>.
   description?: string
-} & Record<string, unknown>
+  nondrivercategory?: string
+}
 
 export type DumpEntry = {
   identifier?: string
@@ -38,31 +41,45 @@ export type DumpEntry = {
 
 export type DumpFile = Record<string, DumpEntry>
 
-export type DownloadRow = {
-  id: string
+// The site's own data file (src/generated/downloads.json), written at build
+// time by scripts/prepare-data.ts from dump.json.
+
+export type Checksum = {
+  format: string
+  value: string
+}
+
+export type DownloadRecord = {
+  id: string // the Internet Archive identifier
+  downloadId: string
   description: string
-  productFamily: string
+  name: string
+  category: string
+  nonDriverCategory: string
+  productName: string
   productFamilies: string[]
   productVersion: string
   platform: string
   platformVersion: string
-  releaseDate: string
-  category: string
-  name: string
+  releaseDate: string // YYYY-MM-DD
   linkType: string
   downloadType: string
+  checksumFormat: string
   filename: string
-  filenames: string[]
   size: number
-  md5: string
-  checksums: Array<{
-    format: string
-    value: string
-  }>
-  downloadId: string
-  torrentUrl: string
-  fileUrl: string
-  archiveUrl: string
-  meta: EntryMeta
+  checksums: Checksum[]
   zipContent: string[]
+}
+
+export type DataFile = {
+  indexUpdatedAt: number | null // when the index was last generated, Unix ms
+  records: DownloadRecord[]
+}
+
+// A record as the table and pages show it.
+export type DownloadRow = DownloadRecord & {
+  productFamily: string
+  fileUrl: string
+  torrentUrl: string
+  archiveUrl: string
 }

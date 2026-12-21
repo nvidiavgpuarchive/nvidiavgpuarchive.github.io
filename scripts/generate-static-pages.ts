@@ -3,12 +3,11 @@ import path from 'node:path'
 import { Readable } from 'node:stream'
 import i18next, { type TFunction } from 'i18next'
 import { SitemapIndexStream, SitemapStream, streamToPromise } from 'sitemap'
-import { normalizeDump } from '../src/data/normalize'
-import type { DownloadRow, DumpFile } from '../src/data/types'
+import { toDownloadRow } from '../src/data/normalize'
+import type { DataFile, DownloadRow } from '../src/data/types'
 import { defaultLocale, locales, resources, type Locale } from '../src/i18n/resources'
 
-const defaultDumpUrl =
-  'https://raw.githubusercontent.com/nvidiavgpuarchive/index/refs/heads/main/dump.json'
+const dataFile = path.resolve('src/generated/downloads.json')
 const defaultSiteUrl = 'https://nvidiavgpuarchive.github.io'
 const distDir = path.resolve('dist')
 const catalogPageSize = Number(process.env.STATIC_CATALOG_PAGE_SIZE ?? 50)
@@ -685,25 +684,10 @@ function detailPage(ctx: StaticContext, contexts: StaticContext[], row: StaticDo
   })
 }
 
-async function loadDump() {
-  const dumpFile = process.env.STATIC_DUMP_FILE
+async function loadRows() {
+  const data = JSON.parse(await readFile(dataFile, 'utf8')) as DataFile
 
-  if (dumpFile) {
-    return JSON.parse(await readFile(path.resolve(dumpFile), 'utf8')) as DumpFile
-  }
-
-  const dumpUrl = process.env.STATIC_DUMP_URL ?? defaultDumpUrl
-  const response = await fetch(dumpUrl, {
-    cache: 'no-store',
-  })
-
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch dump.json for static generation: ${response.status} ${response.statusText}`,
-    )
-  }
-
-  return (await response.json()) as DumpFile
+  return data.records.map(toDownloadRow)
 }
 
 async function staticContext(
@@ -931,16 +915,12 @@ async function main() {
   logStage('Checking Vite build output')
   await assertDistExists()
 
-  logStage('Loading dump.json')
-  const dump = await loadDump()
-  logStage('Normalizing dump entries')
+  logStage('Loading the data file')
   const usedSlugs = new Map<string, number>()
-  const rows = normalizeDump(dump)
-    .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
-    .map((row) => ({
-      ...row,
-      staticDetailSlug: detailSlug(row, usedSlugs),
-    }))
+  const rows = (await loadRows()).map((row) => ({
+    ...row,
+    staticDetailSlug: detailSlug(row, usedSlugs),
+  }))
   const pageCount = Math.max(1, Math.ceil(rows.length / catalogPageSize))
   logStage(`Building topic groups for ${rows.length} rows`)
   const topicPages = buildTopicPages(rows)

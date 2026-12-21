@@ -32,9 +32,7 @@ import { createGridColumns, gridColumnOptions } from './grid-columns'
 
 type DownloadsTableProps = {
   rows: DownloadRow[]
-  loading: boolean
   lastUpdatedAt?: number
-  onReload: () => void
 }
 
 type ActiveDialog = {
@@ -90,7 +88,7 @@ const formatCsvReleaseDate = (date: string) => {
   })
 }
 
-export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: DownloadsTableProps) {
+export function DownloadsTable({ rows, lastUpdatedAt }: DownloadsTableProps) {
   const { i18n, t } = useTranslation()
   const gridApiRef = useRef<GridApi<DownloadRow> | null>(null)
   const [searchInput, setSearchInput] = useState('')
@@ -249,10 +247,6 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
           return String(value ?? '')
         }
 
-        if (columnId === 'name') {
-          return typeof row.meta.name === 'string' ? row.meta.name : ''
-        }
-
         if (columnId === 'releaseDate') {
           return formatCsvReleaseDate(row.releaseDate)
         }
@@ -305,7 +299,6 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
         filters={filters}
         globalSearch={globalSearch}
         hasClearableSearch={hasClearableSearch}
-        loading={loading}
         onClearAll={clearFilters}
         onClearFilterKey={clearFilterKey}
         onClearGlobalSearch={() => setGlobalSearch('')}
@@ -317,7 +310,6 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
         onExport={exportCsv}
         onFilterChange={changeFilters}
         onFilterMenuToggle={() => setFilterMenuOpen((open) => !open)}
-        onReload={onReload}
         onSearchInputChange={setSearchInput}
         onSearchScopeSelect={selectSearchScope}
         onSetActiveFilterKey={setActiveFilterKey}

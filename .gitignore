@@ -316,3 +316,6 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Written by scripts/prepare-data.ts
+src/generated/

@@ -21,18 +21,6 @@ const formatBytes = (bytes: number) => {
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`
 }
 
-const textValue = (value: unknown, fallback: string) => {
-  if (typeof value === 'string' && value) {
-    return value
-  }
-
-  if (typeof value === 'number' || typeof value === 'boolean') {
-    return String(value)
-  }
-
-  return fallback
-}
-
 const formatReleaseDate = (date: string, locale: string, fallback: string) => {
   if (!date) {
     return fallback
@@ -111,7 +99,7 @@ export function DetailsDialog({ row, onClose }: DetailsDialogProps) {
             </div>
             <div className="detail-field detail-field-wide">
               <span>{t('details.name')}:</span>
-              <strong>{textValue(row.meta.name, na)}</strong>
+              <strong>{row.name || na}</strong>
             </div>
             <div className="detail-field detail-field-wide">
               <span>{t('details.fileName')}:</span>
@@ -120,7 +108,7 @@ export function DetailsDialog({ row, onClose }: DetailsDialogProps) {
             <div className="details-pair">
               <div className="detail-field">
                 <span>{t('details.productName')}:</span>
-                <strong>{textValue(row.meta.productName, na)}</strong>
+                <strong>{row.productName || na}</strong>
               </div>
               <div className="detail-field">
                 <span>{t('details.fileSize')}:</span>
@@ -147,15 +135,15 @@ export function DetailsDialog({ row, onClose }: DetailsDialogProps) {
                 <strong>{row.productFamily || na}</strong>
               </div>
             </div>
-            {'nondrivercategory' in row.meta ? (
+            {row.nonDriverCategory ? (
               <div className="detail-field detail-inline">
                 <span>{t('details.nonDriverCategory')}:</span>
-                <strong>{textValue(row.meta.nondrivercategory, na)}</strong>
+                <strong>{row.nonDriverCategory}</strong>
               </div>
             ) : null}
             <div className="detail-field detail-inline">
               <span>{t('details.checksumFormat')}:</span>
-              <strong>{textValue(row.meta.checksumFormat, na)}</strong>
+              <strong>{row.checksumFormat || na}</strong>
             </div>
           </div>
 

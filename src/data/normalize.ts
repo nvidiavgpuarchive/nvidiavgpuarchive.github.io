@@ -1,113 +1,69 @@
-import type { DownloadRow, DumpEntry, DumpFile } from './types'
+import type { DownloadRecord, DownloadRow, DumpEntry, DumpFile } from './types'
 
-const torrentUrl = (identifier: string) => {
-  if (!identifier) {
-    return ''
-  }
+const CHECKSUM_KEYS = ['md5', 'sha1', 'sha256', 'sha512', 'blake2b'] as const
 
-  return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(identifier)}_archive.torrent`
-}
-
-const archivePageUrl = (identifier: string) => {
-  if (!identifier) {
-    return ''
-  }
-
-  return `https://archive.org/details/${encodeURIComponent(identifier)}`
-}
-
-// The archived file itself (not archive.org/compress/, which zips the whole
-// item on the fly: the zip inside another zip, with no size or resume support).
-const archiveFileUrl = (identifier: string, filename: string) => {
-  if (!identifier || !filename) {
-    return archivePageUrl(identifier)
-  }
-
-  return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(filename)}`
-}
+const ARCHIVE = 'https://archive.org'
 
 const zipContentFromDescription = (description: string | undefined) => {
-  if (!description?.includes('<pre><code>')) {
+  const block = description?.split('<pre><code>').at(-1)?.split('</code></pre>')[0]
+
+  if (!description?.includes('<pre><code>') || !block) {
     return []
   }
 
-  const codeBlock = description.split('<pre><code>').at(-1)?.split('</code></pre>')[0] ?? ''
-
-  return codeBlock
+  return block
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
 }
 
-const zipContentFromFile = (zipContent: unknown) => {
-  if (Array.isArray(zipContent)) {
-    return zipContent.map(String).filter(Boolean)
-  }
-
-  if (typeof zipContent === 'string') {
-    return zipContent
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-  }
-
-  return []
-}
-
-const checksumEntries = (file: DumpEntry['file']) => {
-  const checksumKeys = ['md5', 'sha1', 'sha256', 'sha512', 'blake2b'] as const
-
-  return checksumKeys.flatMap((key) => {
-    const value = file?.[key]
-
-    return typeof value === 'string' && value
-      ? [
-          {
-            format: key.toUpperCase(),
-            value,
-          },
-        ]
-      : []
-  })
-}
-
-const normalizeEntry = (fallbackId: string, entry: DumpEntry): DownloadRow => {
+const toRecord = (key: string, entry: DumpEntry): DownloadRecord => {
   const meta = entry.meta ?? {}
   const file = entry.file ?? {}
-  const id = entry.identifier || meta.downloadId || fallbackId
-  const filenames = file.filenames ?? []
-  const filename = filenames[0] ?? ''
-  const productFamilies = meta.productFamilies ?? []
-  const descriptionZipContent = zipContentFromDescription(entry.ia_meta?.description)
-  const fileZipContent = zipContentFromFile(file.zip_content)
 
   return {
-    id,
+    id: entry.identifier || meta.downloadId || key,
+    downloadId: meta.downloadId ?? '',
     description: meta.description ?? '',
-    productFamily: productFamilies.join(', '),
-    productFamilies,
+    name: meta.name ?? '',
+    category: meta.category ?? '',
+    nonDriverCategory: entry.ia_meta?.nondrivercategory ?? '',
+    productName: meta.productName ?? '',
+    productFamilies: meta.productFamilies ?? [],
     productVersion: meta.version ?? '',
     platform: meta.platformName ?? '',
     platformVersion: meta.platformVersion ?? '',
     releaseDate: meta.releaseDate ?? '',
-    category: meta.category ?? '',
-    name: meta.name ?? '',
     linkType: meta.linkType ?? '',
     downloadType: meta.downloadType ?? '',
-    filename,
-    filenames,
+    checksumFormat: meta.checksumFormat ?? '',
+    filename: file.filenames?.[0] ?? '',
     size: file.size ?? 0,
-    md5: file.md5 ?? '',
-    checksums: checksumEntries(file),
-    downloadId: meta.downloadId ?? '',
-    torrentUrl: torrentUrl(id),
-    fileUrl: archiveFileUrl(id, filename),
-    archiveUrl: archivePageUrl(id),
-    meta,
-    zipContent: descriptionZipContent.length > 0 ? descriptionZipContent : fileZipContent,
+    checksums: CHECKSUM_KEYS.flatMap((format) =>
+      file[format] ? [{ format: format.toUpperCase(), value: file[format] }] : [],
+    ),
+    zipContent: zipContentFromDescription(entry.ia_meta?.description),
   }
 }
 
-export const normalizeDump = (dump: DumpFile): DownloadRow[] => {
-  return Object.entries(dump).map(([key, entry]) => normalizeEntry(key, entry))
+// Newest first.
+export const normalizeDump = (dump: DumpFile): DownloadRecord[] =>
+  Object.entries(dump)
+    .map(([key, entry]) => toRecord(key, entry))
+    .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.id.localeCompare(b.id))
+
+export const toDownloadRow = (record: DownloadRecord): DownloadRow => {
+  const item = encodeURIComponent(record.id)
+
+  return {
+    ...record,
+    productFamily: record.productFamilies.join(', '),
+    // The archived file itself (not archive.org/compress/, which zips the whole
+    // item on the fly: a zip inside a zip, with no size or resume support).
+    fileUrl: record.filename
+      ? `${ARCHIVE}/download/${item}/${encodeURIComponent(record.filename)}`
+      : `${ARCHIVE}/details/${item}`,
+    torrentUrl: `${ARCHIVE}/download/${item}/${item}_archive.torrent`,
+    archiveUrl: `${ARCHIVE}/details/${item}`,
+  }
 }

@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "data": "tsx scripts/prepare-data.ts",
+    "predev": "tsx scripts/prepare-data.ts --if-missing",
     "dev": "vite",
-    "build": "tsc -b && vite build && npm run build:static",
+    "build": "npm run data && tsc -b && vite build && npm run build:static",
     "build:static": "tsx scripts/generate-static-pages.ts",
     "lint": "eslint .",
     "lint:scss": "stylelint \"src/**/*.scss\"",

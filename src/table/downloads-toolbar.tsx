@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, GitPullRequest, Languages, RefreshCw, SlidersHorizontal, X } from 'lucide-react'
+import { Download, GitPullRequest, Languages, SlidersHorizontal, X } from 'lucide-react'
 import { ColumnVisibilityMenu } from '../ui/column-visibility-menu'
 import { FiltersPanel } from '../ui/filters-panel'
 import { Tooltip } from '../ui/tooltip'
@@ -26,7 +26,6 @@ type DownloadsToolbarProps = {
   filterOptions: Record<FilterKey, string[]>
   globalSearch: string
   hasClearableSearch: boolean
-  loading: boolean
   searchControlRef: RefObject<HTMLFormElement | null>
   searchInput: string
   searchScope: SearchScopeKey
@@ -44,7 +43,6 @@ type DownloadsToolbarProps = {
   onExport: () => void
   onFilterChange: (filters: MultiFiltersState) => void
   onFilterMenuToggle: () => void
-  onReload: () => void
   onSearchInputChange: (value: string) => void
   onSearchScopeSelect: (key: SearchScopeKey) => void
   onSetActiveFilterKey: (key: FilterKey | null) => void
@@ -60,7 +58,6 @@ export function DownloadsToolbar({
   filterOptions,
   globalSearch,
   hasClearableSearch,
-  loading,
   searchControlRef,
   searchInput,
   searchScope,
@@ -78,7 +75,6 @@ export function DownloadsToolbar({
   onExport,
   onFilterChange,
   onFilterMenuToggle,
-  onReload,
   onSearchInputChange,
   onSearchScopeSelect,
   onSetActiveFilterKey,
@@ -242,21 +238,6 @@ export function DownloadsToolbar({
       </form>
 
       <div className="toolbar-actions">
-        <Tooltip content={t('actions.refreshData')}>
-          {(tooltipProps) => (
-            <button
-              {...tooltipProps}
-              className="icon-button"
-              disabled={loading}
-              onClick={onReload}
-              type="button"
-            >
-              <RefreshCw aria-hidden="true" size={16} />
-              <span>{t('actions.reload')}</span>
-            </button>
-          )}
-        </Tooltip>
-
         <Tooltip content={t('actions.exportCsv')}>
           {(tooltipProps) => (
             <button {...tooltipProps} className="icon-button" onClick={onExport} type="button">
