@@ -51,11 +51,14 @@ async function changes(previousFile: string, dist: string) {
   console.error(`[indexnow] ${changed.length} of ${current.length} pages are new or changed`)
 }
 
-async function submit(file: string) {
-  const urls = (await readFile(file, 'utf8')).split('\n').filter(Boolean)
+// IndexNow answers 403 until it can fetch the key file, which can take a
+// little while after a deploy (the first deploy's submission failed so), and
+// 429 / 5xx when busy: retry those a few times, waiting longer each time.
+const RETRY_WAITS_SECONDS = [30, 60, 120, 240]
+const RETRY_STATUSES = new Set([403, 429, 500, 502, 503, 504])
 
-  for (let start = 0; start < urls.length; start += MAX_URLS_PER_REQUEST) {
-    const urlList = urls.slice(start, start + MAX_URLS_PER_REQUEST)
+async function post(urlList: string[]) {
+  for (let attempt = 0; ; attempt += 1) {
     const response = await fetch(ENDPOINT, {
       body: JSON.stringify({ host: new URL(SITE).host, key: KEY, urlList }),
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -64,7 +67,26 @@ async function submit(file: string) {
     })
 
     console.log(`[indexnow] ${urlList.length} URLs: ${response.status} ${response.statusText}`)
-    if (!response.ok) {
+    if (
+      response.ok ||
+      !RETRY_STATUSES.has(response.status) ||
+      attempt >= RETRY_WAITS_SECONDS.length
+    ) {
+      return response.ok
+    }
+    console.log(`[indexnow] retrying in ${RETRY_WAITS_SECONDS[attempt]} s`)
+    await new Promise((resolve) => setTimeout(resolve, RETRY_WAITS_SECONDS[attempt] * 1000))
+  }
+}
+
+async function submit(file: string) {
+  const urls = (await readFile(file, 'utf8')).split('\n').filter(Boolean)
+
+  if (urls.length === 0) {
+    console.log('[indexnow] nothing new to submit')
+  }
+  for (let start = 0; start < urls.length; start += MAX_URLS_PER_REQUEST) {
+    if (!(await post(urls.slice(start, start + MAX_URLS_PER_REQUEST)))) {
       process.exitCode = 1
     }
   }
