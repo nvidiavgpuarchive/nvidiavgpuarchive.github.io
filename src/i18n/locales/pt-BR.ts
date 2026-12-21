@@ -18,8 +18,6 @@ export const ptBR = {
     moreActions: 'Mais ações',
     openFilters: 'Abrir filtros',
     openGithubRepo: 'Abrir repositório do GitHub',
-    refreshData: 'Atualizar dados',
-    reload: 'Recarregar',
     toggleColumns: 'Alternar colunas',
     zipContent: 'Conteúdo do ZIP',
   },
@@ -78,11 +76,8 @@ export const ptBR = {
   },
   loading: {
     dataTitle: 'Carregando dados',
-    loadingDump: 'Carregando dump.json...',
     loadingDumpBytes: 'Carregando dump.json... {{loaded}} de {{total}}',
-    loadingDumpLoaded: 'Carregando dump.json... {{loaded}}',
     parsingDump: 'Analisando dump.json...',
-    requestingDump: 'Solicitando dump.json...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const ptBR = {
       productFamily: 'Família de produto',
       productVersion: 'Versão do produto',
       releaseDate: 'Data de lançamento',
-      type: 'Tipo',
     },
     lastUpdated: 'Última atualização em {{date}}',
     firstPage: 'Primeira página',

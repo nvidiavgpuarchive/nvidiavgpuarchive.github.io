@@ -6,6 +6,7 @@ import type {
 } from 'ag-grid-community'
 import { AgGridReact } from 'ag-grid-react'
 import { useTranslation } from 'react-i18next'
+import { splitQuickFilter } from './filters'
 import { gridTheme } from './grid-setup'
 import type { DownloadRow } from '../data/types'
 
@@ -16,6 +17,7 @@ type DownloadsGridProps = {
   isExternalFilterPresent: IsExternalFilterPresent<DownloadRow>
   lastUpdatedAt?: number
   onGridReady: (event: GridReadyEvent<DownloadRow>) => void
+  quickFilterText: string
 }
 
 const defaultColDef: ColDef<DownloadRow> = {
@@ -32,6 +34,7 @@ export function DownloadsGrid({
   isExternalFilterPresent,
   lastUpdatedAt,
   onGridReady,
+  quickFilterText,
   rows,
 }: DownloadsGridProps) {
   const { i18n, t } = useTranslation()
@@ -47,6 +50,7 @@ export function DownloadsGrid({
     <section aria-label="Downloads table" className="downloads-grid-shell">
       <AgGridReact<DownloadRow>
         animateRows={false}
+        cacheQuickFilter
         className="downloads-grid"
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
@@ -55,6 +59,7 @@ export function DownloadsGrid({
         key={rtl ? 'rtl' : 'ltr'}
         getRowId={({ data }) => data.id}
         headerHeight={38}
+        includeHiddenColumnsInQuickFilter
         doesExternalFilterPass={doesExternalFilterPass}
         isExternalFilterPresent={isExternalFilterPresent}
         localeText={{
@@ -71,6 +76,8 @@ export function DownloadsGrid({
         pagination
         paginationPageSize={20}
         paginationPageSizeSelector={[15, 20, 25, 50, 100]}
+        quickFilterParser={splitQuickFilter}
+        quickFilterText={quickFilterText}
         rowData={rows}
         rowHeight={34}
         suppressCellFocus

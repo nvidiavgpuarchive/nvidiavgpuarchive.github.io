@@ -18,8 +18,6 @@ export const ja = {
     moreActions: 'その他の操作',
     openFilters: 'フィルターを開く',
     openGithubRepo: 'GitHubリポジトリを開く',
-    refreshData: 'データを更新',
-    reload: '再読み込み',
     toggleColumns: '列を切り替え',
     zipContent: 'ZIP内容',
   },
@@ -78,11 +76,8 @@ export const ja = {
   },
   loading: {
     dataTitle: 'データを読み込み中',
-    loadingDump: 'dump.json を読み込み中...',
     loadingDumpBytes: 'dump.json を読み込み中... {{loaded}} / {{total}}',
-    loadingDumpLoaded: 'dump.json を読み込み中... {{loaded}}',
     parsingDump: 'dump.json を解析中...',
-    requestingDump: 'dump.json を要求中...',
   },
   static: {
     actions: {
@@ -145,7 +140,6 @@ export const ja = {
       productFamily: '製品ファミリー',
       productVersion: '製品バージョン',
       releaseDate: '公開日',
-      type: '種類',
     },
     lastUpdated: '{{date}} 時点で最終更新',
     firstPage: '最初のページ',

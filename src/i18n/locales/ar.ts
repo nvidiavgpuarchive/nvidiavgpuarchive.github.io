@@ -18,8 +18,6 @@ export const ar = {
     moreActions: 'مزيد من الإجراءات',
     openFilters: 'فتح المرشحات',
     openGithubRepo: 'فتح مستودع GitHub',
-    refreshData: 'تحديث البيانات',
-    reload: 'إعادة تحميل',
     toggleColumns: 'تبديل الأعمدة',
     zipContent: 'محتوى ZIP',
   },
@@ -78,11 +76,8 @@ export const ar = {
   },
   loading: {
     dataTitle: 'جارٍ تحميل البيانات',
-    loadingDump: 'جارٍ تحميل dump.json...',
     loadingDumpBytes: 'جارٍ تحميل dump.json... {{loaded}} من {{total}}',
-    loadingDumpLoaded: 'جارٍ تحميل dump.json... {{loaded}}',
     parsingDump: 'جارٍ تحليل dump.json...',
-    requestingDump: 'جارٍ طلب dump.json...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const ar = {
       productFamily: 'عائلة المنتج',
       productVersion: 'إصدار المنتج',
       releaseDate: 'تاريخ الإصدار',
-      type: 'النوع',
     },
     lastUpdated: 'آخر تحديث في {{date}}',
     firstPage: 'الصفحة الأولى',

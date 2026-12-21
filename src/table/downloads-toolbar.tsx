@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, GitPullRequest, Languages, SlidersHorizontal, X } from 'lucide-react'
 import { ColumnVisibilityMenu } from '../ui/column-visibility-menu'
@@ -14,13 +14,14 @@ import {
   filterConfigs,
   textFilterConfigs,
 } from './filters'
-import type { GridColumnOption } from './grid-columns'
+import { useOutsidePointerDown } from '../ui/use-outside-pointer-down'
+import type { ColumnField } from './columns'
 
 type DownloadsToolbarProps = {
   activeFilterChips: FilterChip[]
   activeFilterKey: FilterKey | null
   columnMenuOpen: boolean
-  columnOptions: GridColumnOption[]
+  columnOptions: Array<{ field: ColumnField; label: string }>
   filterMenuOpen: boolean
   filters: MultiFiltersState
   filterOptions: Record<FilterKey, string[]>
@@ -31,14 +32,14 @@ type DownloadsToolbarProps = {
   searchScope: SearchScopeKey
   searchScopeLabel: string
   textFilters: TextFilter[]
-  visibleColumns: Record<string, boolean>
+  visibleColumns: Record<ColumnField, boolean>
   onClearAll: () => void
   onClearFilterKey: (key: FilterKey) => void
   onClearGlobalSearch: () => void
   onClearTextFilter: (key: TextFilter['key']) => void
   onColumnMenuClose: () => void
   onColumnMenuToggle: () => void
-  onColumnVisibilityChange: (field: string, visible: boolean) => void
+  onColumnVisibilityChange: (field: ColumnField, visible: boolean) => void
   onCommitSearch: () => void
   onExport: () => void
   onFilterChange: (filters: MultiFiltersState) => void
@@ -100,27 +101,9 @@ export function DownloadsToolbar({
     setLanguageMenuOpen(false)
   }
 
-  useEffect(() => {
-    if (!languageMenuOpen) {
-      return
-    }
+  const closeLanguageMenu = useCallback(() => setLanguageMenuOpen(false), [])
 
-    const handlePointerDown = (event: PointerEvent) => {
-      const root = languageMenuRef.current
-
-      if (!root || root.contains(event.target as Node)) {
-        return
-      }
-
-      setLanguageMenuOpen(false)
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-    }
-  }, [languageMenuOpen])
+  useOutsidePointerDown(languageMenuRef, languageMenuOpen, closeLanguageMenu)
 
   return (
     <section aria-label="Toolbar" className="table-toolbar">

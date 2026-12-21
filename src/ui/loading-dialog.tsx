@@ -1,59 +1,32 @@
 import type { TFunction } from 'i18next'
-import { useLayoutEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { LoadProgress } from '../data/load-data'
+import { formatBytes } from '../format'
+import { useModalDialog } from './use-modal-dialog'
 
 type LoadingDialogProps = {
   onDismiss: () => void
   progress: LoadProgress
 }
 
-const formatBytes = (bytes: number) => {
-  if (bytes === 0) {
-    return '0 B'
-  }
-
-  const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1)
-  const value = bytes / 1024 ** index
-
-  return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`
-}
-
-const progressLabel = (progress: LoadProgress, t: TFunction) =>
+const progressLabel = (progress: LoadProgress, t: TFunction, locale: string) =>
   progress.phase === 'parsing'
     ? t('loading.parsingDump')
     : t('loading.loadingDumpBytes', {
-        loaded: formatBytes(progress.loaded),
-        total: formatBytes(progress.total),
+        loaded: formatBytes(progress.loaded, locale) || '0',
+        total: formatBytes(progress.total, locale),
       })
 
 export function LoadingDialog({ onDismiss, progress }: LoadingDialogProps) {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const label = progressLabel(progress, t)
+  const label = progressLabel(progress, t, i18n.language)
   const percentage = progress.total
     ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
     : undefined
 
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
-
-    if (!dialog) {
-      return
-    }
-
-    if (!dialog.open) {
-      document.dispatchEvent(new Event('app:close-tooltips'))
-      dialog.showModal()
-    }
-
-    return () => {
-      if (dialog.open) {
-        dialog.close()
-      }
-    }
-  }, [])
+  useModalDialog(dialogRef)
 
   return (
     <dialog

@@ -18,8 +18,6 @@ export const hi = {
     moreActions: 'और कार्रवाइयाँ',
     openFilters: 'फ़िल्टर खोलें',
     openGithubRepo: 'GitHub repo खोलें',
-    refreshData: 'डेटा रिफ्रेश करें',
-    reload: 'फिर से लोड करें',
     toggleColumns: 'कॉलम टॉगल करें',
     zipContent: 'ZIP सामग्री',
   },
@@ -78,11 +76,8 @@ export const hi = {
   },
   loading: {
     dataTitle: 'डेटा लोड हो रहा है',
-    loadingDump: 'dump.json लोड हो रहा है...',
     loadingDumpBytes: 'dump.json लोड हो रहा है... {{loaded}} / {{total}}',
-    loadingDumpLoaded: 'dump.json लोड हो रहा है... {{loaded}}',
     parsingDump: 'dump.json पार्स हो रहा है...',
-    requestingDump: 'dump.json का अनुरोध हो रहा है...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const hi = {
       productFamily: 'उत्पाद परिवार',
       productVersion: 'उत्पाद संस्करण',
       releaseDate: 'रिलीज़ तारीख',
-      type: 'प्रकार',
     },
     lastUpdated: '{{date}} को अंतिम बार अपडेट किया गया',
     firstPage: 'पहला पृष्ठ',

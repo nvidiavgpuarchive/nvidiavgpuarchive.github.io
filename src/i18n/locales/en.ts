@@ -18,8 +18,6 @@ export const en = {
     moreActions: 'More actions',
     openFilters: 'Open filters',
     openGithubRepo: 'Open GitHub repo',
-    refreshData: 'Refresh data',
-    reload: 'Reload',
     toggleColumns: 'Toggle columns',
     zipContent: 'Zip Content',
   },
@@ -78,11 +76,8 @@ export const en = {
   },
   loading: {
     dataTitle: 'Loading Data',
-    loadingDump: 'Loading dump.json...',
     loadingDumpBytes: 'Loading dump.json... {{loaded}} of {{total}}',
-    loadingDumpLoaded: 'Loading dump.json... {{loaded}}',
     parsingDump: 'Parsing dump.json...',
-    requestingDump: 'Requesting dump.json...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const en = {
       productFamily: 'Product Family',
       productVersion: 'Product Version',
       releaseDate: 'Release Date',
-      type: 'Type',
     },
     lastUpdated: 'Last updated on {{date}}',
     firstPage: 'First page',

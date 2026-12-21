@@ -18,8 +18,6 @@ export const zhHant = {
     moreActions: '更多操作',
     openFilters: '開啟篩選',
     openGithubRepo: '開啟 GitHub 儲存庫',
-    refreshData: '重新整理資料',
-    reload: '重新載入',
     toggleColumns: '切換欄位',
     zipContent: '壓縮檔內容',
   },
@@ -78,11 +76,8 @@ export const zhHant = {
   },
   loading: {
     dataTitle: '正在載入資料',
-    loadingDump: '正在載入 dump.json...',
     loadingDumpBytes: '正在載入 dump.json... {{loaded}} / {{total}}',
-    loadingDumpLoaded: '正在載入 dump.json... {{loaded}}',
     parsingDump: '正在剖析 dump.json...',
-    requestingDump: '正在請求 dump.json...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const zhHant = {
       productFamily: '產品系列',
       productVersion: '產品版本',
       releaseDate: '發佈日期',
-      type: '類型',
     },
     lastUpdated: '最後更新於 {{date}}',
     firstPage: '第一頁',

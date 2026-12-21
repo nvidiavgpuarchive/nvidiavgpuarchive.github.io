@@ -18,8 +18,6 @@ export const ko = {
     moreActions: '더 많은 작업',
     openFilters: '필터 열기',
     openGithubRepo: 'GitHub 저장소 열기',
-    refreshData: '데이터 새로고침',
-    reload: '다시 불러오기',
     toggleColumns: '열 전환',
     zipContent: 'ZIP 내용',
   },
@@ -78,11 +76,8 @@ export const ko = {
   },
   loading: {
     dataTitle: '데이터 로드 중',
-    loadingDump: 'dump.json 로드 중...',
     loadingDumpBytes: 'dump.json 로드 중... {{loaded}} / {{total}}',
-    loadingDumpLoaded: 'dump.json 로드 중... {{loaded}}',
     parsingDump: 'dump.json 파싱 중...',
-    requestingDump: 'dump.json 요청 중...',
   },
   static: {
     actions: {
@@ -144,7 +139,6 @@ export const ko = {
       productFamily: '제품군',
       productVersion: '제품 버전',
       releaseDate: '출시일',
-      type: '유형',
     },
     lastUpdated: '{{date}}에 마지막 업데이트',
     firstPage: '첫 페이지',

@@ -3,7 +3,6 @@
 // Theming API (no ag-grid.css / theme CSS files).
 import {
   ClientSideRowModelModule,
-  ColumnApiModule,
   CsvExportModule,
   ExternalFilterModule,
   LocaleModule,
@@ -17,7 +16,6 @@ import {
 
 ModuleRegistry.registerModules([
   ClientSideRowModelModule,
-  ColumnApiModule, // setColumnsVisible
   CsvExportModule,
   ExternalFilterModule, // the filter chips (category, product family, link type, fields)
   LocaleModule, // localeText

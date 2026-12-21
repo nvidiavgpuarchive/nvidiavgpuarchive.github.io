@@ -18,8 +18,6 @@ export const zhHans = {
     moreActions: '更多操作',
     openFilters: '打开筛选',
     openGithubRepo: '打开 GitHub 仓库',
-    refreshData: '刷新数据',
-    reload: '刷新',
     toggleColumns: '显示/隐藏列',
     zipContent: '压缩包内容',
   },
@@ -78,11 +76,8 @@ export const zhHans = {
   },
   loading: {
     dataTitle: '正在加载数据',
-    loadingDump: '正在加载 dump.json...',
     loadingDumpBytes: '正在加载 dump.json... {{loaded}} / {{total}}',
-    loadingDumpLoaded: '正在加载 dump.json... {{loaded}}',
     parsingDump: '正在解析 dump.json...',
-    requestingDump: '正在请求 dump.json...',
   },
   static: {
     actions: {
@@ -143,7 +138,6 @@ export const zhHans = {
       productFamily: '产品系列',
       productVersion: '产品版本',
       releaseDate: '发布日期',
-      type: '类型',
     },
     lastUpdated: '最后更新于 {{date}}',
     firstPage: '第一页',

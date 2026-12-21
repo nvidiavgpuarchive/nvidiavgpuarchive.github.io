@@ -18,8 +18,6 @@ export const fr = {
     moreActions: 'Plus d’actions',
     openFilters: 'Ouvrir les filtres',
     openGithubRepo: 'Ouvrir le dépôt GitHub',
-    refreshData: 'Actualiser les données',
-    reload: 'Recharger',
     toggleColumns: 'Afficher/masquer les colonnes',
     zipContent: 'Contenu ZIP',
   },
@@ -78,11 +76,8 @@ export const fr = {
   },
   loading: {
     dataTitle: 'Chargement des données',
-    loadingDump: 'Chargement de dump.json...',
     loadingDumpBytes: 'Chargement de dump.json... {{loaded}} sur {{total}}',
-    loadingDumpLoaded: 'Chargement de dump.json... {{loaded}}',
     parsingDump: 'Analyse de dump.json...',
-    requestingDump: 'Demande de dump.json...',
   },
   static: {
     actions: {
@@ -145,7 +140,6 @@ export const fr = {
       productFamily: 'Famille de produits',
       productVersion: 'Version du produit',
       releaseDate: 'Date de publication',
-      type: 'Type',
     },
     lastUpdated: 'Dernière mise à jour le {{date}}',
     firstPage: 'Première page',
