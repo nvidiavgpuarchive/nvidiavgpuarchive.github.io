@@ -1,4 +1,9 @@
-import type { ColDef, DoesExternalFilterPass, GridReadyEvent, IsExternalFilterPresent } from 'ag-grid-community'
+import type {
+  ColDef,
+  DoesExternalFilterPass,
+  GridReadyEvent,
+  IsExternalFilterPresent,
+} from 'ag-grid-community'
 import { AgGridReact } from 'ag-grid-react'
 import { useTranslation } from 'react-i18next'
 import type { DownloadRow } from '../data/types'
@@ -29,6 +34,7 @@ export function DownloadsGrid({
   rows,
 }: DownloadsGridProps) {
   const { i18n, t } = useTranslation()
+  const rtl = i18n.dir() === 'rtl'
   const lastUpdatedLabel = lastUpdatedAt
     ? new Intl.DateTimeFormat(i18n.language, {
         dateStyle: 'medium',
@@ -43,7 +49,9 @@ export function DownloadsGrid({
         className="ag-theme-quartz downloads-grid"
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
+        enableRtl={rtl}
         ensureDomOrder
+        key={rtl ? 'rtl' : 'ltr'}
         getRowId={({ data }) => data.id}
         headerHeight={38}
         doesExternalFilterPass={doesExternalFilterPass}
@@ -76,7 +84,9 @@ export function DownloadsGrid({
         tooltipTrigger="hover"
       />
       {lastUpdatedLabel ? (
-        <p className="downloads-grid__last-updated">{t('table.lastUpdated', { date: lastUpdatedLabel })}</p>
+        <p className="downloads-grid__last-updated">
+          {t('table.lastUpdated', { date: lastUpdatedLabel })}
+        </p>
       ) : null}
     </section>
   )

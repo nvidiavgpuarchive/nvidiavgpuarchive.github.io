@@ -107,7 +107,7 @@
   td {
     padding: 6px 8px;
     border: 1px solid var(--border-strong);
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     font-size: var(--font-sm);
   }
@@ -148,7 +148,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   span {

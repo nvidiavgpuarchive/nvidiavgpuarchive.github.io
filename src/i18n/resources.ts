@@ -10,7 +10,19 @@ import { ptBR } from './locales/pt-BR'
 import { zhHans } from './locales/zh-Hans'
 import { zhHant } from './locales/zh-Hant'
 
-export const locales = ['en', 'zh-Hans', 'zh-Hant', 'es', 'fr', 'de', 'pt-BR', 'ja', 'ko', 'ar', 'hi'] as const
+export const locales = [
+  'en',
+  'zh-Hans',
+  'zh-Hant',
+  'es',
+  'fr',
+  'de',
+  'pt-BR',
+  'ja',
+  'ko',
+  'ar',
+  'hi',
+] as const
 export type Locale = (typeof locales)[number]
 
 export const defaultLocale: Locale = 'en'

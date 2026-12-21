@@ -16,12 +16,14 @@ const archivePageUrl = (identifier: string) => {
   return `https://archive.org/details/${encodeURIComponent(identifier)}`
 }
 
-const archiveHttpUrl = (identifier: string) => {
-  if (!identifier) {
-    return ''
+// The archived file itself (not archive.org/compress/, which zips the whole
+// item on the fly: the zip inside another zip, with no size or resume support).
+const archiveFileUrl = (identifier: string, filename: string) => {
+  if (!identifier || !filename) {
+    return archivePageUrl(identifier)
   }
 
-  return `https://archive.org/compress/${encodeURIComponent(identifier)}`
+  return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(filename)}`
 }
 
 const zipContentFromDescription = (description: string | undefined) => {
@@ -92,7 +94,6 @@ const normalizeEntry = (fallbackId: string, entry: DumpEntry): DownloadRow => {
     name: meta.name ?? '',
     linkType: meta.linkType ?? '',
     downloadType: meta.downloadType ?? '',
-    type: meta.downloadType ?? '',
     filename,
     filenames,
     size: file.size ?? 0,
@@ -100,7 +101,7 @@ const normalizeEntry = (fallbackId: string, entry: DumpEntry): DownloadRow => {
     checksums: checksumEntries(file),
     downloadId: meta.downloadId ?? '',
     torrentUrl: torrentUrl(id),
-    httpUrl: archiveHttpUrl(id),
+    fileUrl: archiveFileUrl(id, filename),
     archiveUrl: archivePageUrl(id),
     meta,
     zipContent: descriptionZipContent.length > 0 ? descriptionZipContent : fileZipContent,

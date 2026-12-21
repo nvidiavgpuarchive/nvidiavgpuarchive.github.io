@@ -12,6 +12,15 @@ void i18next.use(initReactI18next).init({
   resources,
 })
 
+// Screen readers, fonts and right-to-left layout (Arabic) follow <html lang dir>.
+const applyDocumentLanguage = (language: string) => {
+  document.documentElement.lang = language
+  document.documentElement.dir = i18next.dir(language)
+}
+
+applyDocumentLanguage(i18next.language)
+i18next.on('languageChanged', applyDocumentLanguage)
+
 window.addEventListener('hashchange', () => {
   void i18next.changeLanguage(localeFromHashOrDefault(window.location.hash))
 })

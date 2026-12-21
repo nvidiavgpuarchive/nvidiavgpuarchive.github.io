@@ -51,11 +51,15 @@ function App() {
     const loadInitialDump = async () => {
       try {
         const forceRefresh = shouldRefreshDumpForBuild(__APP_BUILD_TIMESTAMP__)
-        const initialRows = await loadDump(defaultDumpUrl, (nextProgress) => {
-          if (active) {
-            setProgress(nextProgress)
-          }
-        }, { forceRefresh })
+        const initialRows = await loadDump(
+          defaultDumpUrl,
+          (nextProgress) => {
+            if (active) {
+              setProgress(nextProgress)
+            }
+          },
+          { forceRefresh },
+        )
 
         if (active) {
           setRows(initialRows)

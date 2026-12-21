@@ -9,7 +9,7 @@ export const ja = {
     copied: 'コピーしました',
     details: '詳細',
     download: 'ダウンロード',
-    downloadHttpArchive: 'HTTPアーカイブをダウンロード',
+    downloadFile: 'ファイルをダウンロード',
     downloadTorrent: 'Torrentをダウンロード',
     exportCsv: 'CSVを書き出し',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const ja = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'HTTPアーカイブをダウンロード',
+      downloadFile: 'ファイルをダウンロード',
       downloadTorrent: 'Torrentをダウンロード',
       dynamicSearchApp: '動的検索アプリ',
       returnToCatalogue: 'カタログへ戻る',
@@ -108,11 +108,14 @@ export const ja = {
       languageVariants: '言語',
     },
     meta: {
-      catalogueDescription: 'NVIDIA GPU Driver Archive のダウンロード静的カタログ {{page}} / {{pageCount}}。',
-      notFoundDescription: 'ページが見つかりません。NVIDIA GPU Driver Archive カタログを閲覧するか、動的検索アプリに戻ってください。',
+      catalogueDescription:
+        'NVIDIA GPU Driver Archive のダウンロード静的カタログ {{page}} / {{pageCount}}。',
+      notFoundDescription:
+        'ページが見つかりません。NVIDIA GPU Driver Archive カタログを閲覧するか、動的検索アプリに戻ってください。',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{value}} の NVIDIA GPU アーカイブダウンロード {{count}} 件。',
-      topicDescriptionCategory: '{{value}} カテゴリの NVIDIA GPU アーカイブダウンロード {{count}} 件。',
+      topicDescriptionCategory:
+        '{{value}} カテゴリの NVIDIA GPU アーカイブダウンロード {{count}} 件。',
     },
     pagination: {
       label: 'カタログページ',

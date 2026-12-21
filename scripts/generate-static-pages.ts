@@ -7,11 +7,14 @@ import { normalizeDump } from '../src/data/normalize'
 import type { DownloadRow, DumpFile } from '../src/data/types'
 import { defaultLocale, locales, resources, type Locale } from '../src/i18n/resources'
 
-const defaultDumpUrl = 'https://raw.githubusercontent.com/nvidiavgpuarchive/index/refs/heads/main/dump.json'
+const defaultDumpUrl =
+  'https://raw.githubusercontent.com/nvidiavgpuarchive/index/refs/heads/main/dump.json'
 const defaultSiteUrl = 'https://nvidiavgpuarchive.github.io'
 const distDir = path.resolve('dist')
 const catalogPageSize = Number(process.env.STATIC_CATALOG_PAGE_SIZE ?? 50)
-const siteUrl = normalizeSiteUrl(process.env.SITE_URL ?? process.env.VITE_SITE_URL ?? defaultSiteUrl)
+const siteUrl = normalizeSiteUrl(
+  process.env.SITE_URL ?? process.env.VITE_SITE_URL ?? defaultSiteUrl,
+)
 const generatedAt = new Date()
 const generatedAtIso = generatedAt.toISOString()
 
@@ -59,10 +62,12 @@ const staticColumns: Array<{
   { key: 'platform', labelKey: 'table.columns.platform' },
   { key: 'platformVersion', labelKey: 'table.columns.platformVersion' },
   { key: 'releaseDate', labelKey: 'table.columns.releaseDate' },
-  { key: 'type', labelKey: 'table.columns.type' },
+  { key: 'linkType', labelKey: 'details.linkType' },
+  { key: 'downloadType', labelKey: 'details.downloadType' },
 ]
 
 type StaticContext = {
+  dir: 'ltr' | 'rtl'
   locale: Locale
   prefix: '' | Locale
   t: TFunction
@@ -180,7 +185,7 @@ function seoTitleForRow(row: DownloadRow, t: TFunction) {
     row.productVersion,
     row.platform,
     row.platformVersion,
-    row.type || t('details.type'),
+    row.downloadType || t('details.type'),
     t('actions.download'),
   ].filter(Boolean)
 
@@ -232,7 +237,9 @@ function alternateLinks(pathForLocale: (ctx: StaticContext) => string, contexts:
   const links = contexts
     .map((ctx) => {
       const href = absoluteUrl(pathForLocale(ctx))
-      return href ? `<link rel="alternate" hreflang="${ctx.locale}" href="${escapeHtml(href)}">` : ''
+      return href
+        ? `<link rel="alternate" hreflang="${ctx.locale}" href="${escapeHtml(href)}">`
+        : ''
     })
     .filter(Boolean)
   const defaultHref = absoluteUrl(pathForLocale(contexts[0]))
@@ -244,7 +251,11 @@ function alternateLinks(pathForLocale: (ctx: StaticContext) => string, contexts:
   return links.join('\n    ')
 }
 
-function languageFooter(ctx: StaticContext, contexts: StaticContext[], pathForLocale: (ctx: StaticContext) => string) {
+function languageFooter(
+  ctx: StaticContext,
+  contexts: StaticContext[],
+  pathForLocale: (ctx: StaticContext) => string,
+) {
   const links = contexts
     .map((alternateCtx) => {
       const label = ctx.t(`localeNames.${alternateCtx.locale}`)
@@ -273,6 +284,7 @@ function pageDocument({
   footer = '',
   jsonLd,
   locale,
+  dir,
   title,
 }: {
   body: string
@@ -282,6 +294,7 @@ function pageDocument({
   footer?: string
   jsonLd?: unknown
   locale: Locale
+  dir: StaticContext['dir']
   title: string
 }) {
   const canonicalUrl = absoluteUrl(canonicalHref)
@@ -290,7 +303,7 @@ function pageDocument({
   const escapedDescription = escapeHtml(description)
 
   return `<!doctype html>
-<html lang="${locale}">
+<html lang="${locale}" dir="${dir}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -315,7 +328,7 @@ function pageDocument({
       footer { border-top: 1px solid #ddd; color: #555; }
       a { color: #167000; }
       table { border-collapse: collapse; width: 100%; }
-      th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+      th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: start; vertical-align: top; }
       th { background: #f4f4f4; font-weight: 700; }
       nav a { display: inline-block; margin: 0 4px 8px 0; padding: 4px 8px; }
       nav [aria-current='page'] { color: #111; font-weight: 700; text-decoration: none; }
@@ -336,14 +349,25 @@ function pageDocument({
 `
 }
 
-function paginationNav(ctx: StaticContext, currentPage: number, pageCount: number, hrefForPage: (page: number) => string) {
+function paginationNav(
+  ctx: StaticContext,
+  currentPage: number,
+  pageCount: number,
+  hrefForPage: (page: number) => string,
+) {
   const links: PageLink[] = Array.from({ length: pageCount }, (_, index) => ({
     href: hrefForPage(index + 1),
     label: String(index + 1),
   }))
 
-  const previous = currentPage > 1 ? `<a rel="prev" href="${hrefForPage(currentPage - 1)}">${escapeHtml(ctx.t('static.pagination.previous'))}</a>` : ''
-  const next = currentPage < pageCount ? `<a rel="next" href="${hrefForPage(currentPage + 1)}">${escapeHtml(ctx.t('static.pagination.next'))}</a>` : ''
+  const previous =
+    currentPage > 1
+      ? `<a rel="prev" href="${hrefForPage(currentPage - 1)}">${escapeHtml(ctx.t('static.pagination.previous'))}</a>`
+      : ''
+  const next =
+    currentPage < pageCount
+      ? `<a rel="next" href="${hrefForPage(currentPage + 1)}">${escapeHtml(ctx.t('static.pagination.next'))}</a>`
+      : ''
   const pages = links
     .map((link) =>
       currentPage === Number(link.label)
@@ -360,12 +384,15 @@ function paginationNav(ctx: StaticContext, currentPage: number, pageCount: numbe
 }
 
 function rowsTable(ctx: StaticContext, pageRows: StaticDownloadRow[]) {
-  const headerCells = staticColumns.map((column) => `<th scope="col">${escapeHtml(ctx.t(column.labelKey))}</th>`).join('\n              ')
+  const headerCells = staticColumns
+    .map((column) => `<th scope="col">${escapeHtml(ctx.t(column.labelKey))}</th>`)
+    .join('\n              ')
   const rowsHtml = pageRows
     .map((row) => {
       const cells = staticColumns
         .map((column) => {
-          const rawValue = column.key === 'releaseDate' ? formatDate(row.releaseDate, ctx.locale) : row[column.key]
+          const rawValue =
+            column.key === 'releaseDate' ? formatDate(row.releaseDate, ctx.locale) : row[column.key]
           const value = Array.isArray(rawValue) ? rawValue.join(', ') : rawValue
 
           if (column.key === 'description') {
@@ -406,7 +433,10 @@ function topicSummaryLinks(ctx: StaticContext, topicPages: TopicPage[]) {
       const links = topicPages
         .filter((topic) => topic.kind === kind)
         .sort((a, b) => a.label.localeCompare(b.label))
-        .map((topic) => `<li><a href="${topicHref(ctx, topic.kind, topic.slug)}">${escapeHtml(topic.label)}</a> (${topic.rows.length})</li>`)
+        .map(
+          (topic) =>
+            `<li><a href="${topicHref(ctx, topic.kind, topic.slug)}">${escapeHtml(topic.label)}</a> (${topic.rows.length})</li>`,
+        )
         .join('\n          ')
 
       if (!links) {
@@ -436,10 +466,15 @@ function topicTitle(ctx: StaticContext, topic: TopicPage) {
 }
 
 function topicDescription(ctx: StaticContext, topic: TopicPage) {
-  return ctx.t(topic.kind === 'category' ? 'static.meta.topicDescriptionCategory' : 'static.meta.topicDescription', {
-    count: topic.rows.length,
-    value: topic.label,
-  })
+  return ctx.t(
+    topic.kind === 'category'
+      ? 'static.meta.topicDescriptionCategory'
+      : 'static.meta.topicDescription',
+    {
+      count: topic.rows.length,
+      value: topic.label,
+    },
+  )
 }
 
 function catalogPage(
@@ -451,10 +486,18 @@ function catalogPage(
   pageCount: number,
   topicPages: TopicPage[],
 ) {
-  const title = pageNumber === 1 ? ctx.t('static.catalogue.title') : `${ctx.t('static.catalogue.title')} - ${pageNumber}`
-  const previousHead = pageNumber > 1 ? `<link rel="prev" href="${catalogHref(ctx, pageNumber - 1)}">` : ''
-  const nextHead = pageNumber < pageCount ? `<link rel="next" href="${catalogHref(ctx, pageNumber + 1)}">` : ''
-  const alternates = alternateLinks((alternateCtx) => catalogHref(alternateCtx, pageNumber), contexts)
+  const title =
+    pageNumber === 1
+      ? ctx.t('static.catalogue.title')
+      : `${ctx.t('static.catalogue.title')} - ${pageNumber}`
+  const previousHead =
+    pageNumber > 1 ? `<link rel="prev" href="${catalogHref(ctx, pageNumber - 1)}">` : ''
+  const nextHead =
+    pageNumber < pageCount ? `<link rel="next" href="${catalogHref(ctx, pageNumber + 1)}">` : ''
+  const alternates = alternateLinks(
+    (alternateCtx) => catalogHref(alternateCtx, pageNumber),
+    contexts,
+  )
 
   return pageDocument({
     body: `<header>
@@ -473,18 +516,31 @@ function catalogPage(
     extraHead: `${previousHead}${nextHead}${alternates ? `\n    ${alternates}` : ''}`,
     footer: languageFooter(ctx, contexts, (alternateCtx) => catalogHref(alternateCtx, pageNumber)),
     locale: ctx.locale,
+    dir: ctx.dir,
     title,
   })
 }
 
-function topicPage(ctx: StaticContext, contexts: StaticContext[], topic: TopicPage, pageRows: StaticDownloadRow[], pageNumber: number, pageCount: number) {
+function topicPage(
+  ctx: StaticContext,
+  contexts: StaticContext[],
+  topic: TopicPage,
+  pageRows: StaticDownloadRow[],
+  pageNumber: number,
+  pageCount: number,
+) {
   const hrefForPage = (page: number) => topicHref(ctx, topic.kind, topic.slug, page)
-  const previousHead = pageNumber > 1 ? `<link rel="prev" href="${hrefForPage(pageNumber - 1)}">` : ''
-  const nextHead = pageNumber < pageCount ? `<link rel="next" href="${hrefForPage(pageNumber + 1)}">` : ''
+  const previousHead =
+    pageNumber > 1 ? `<link rel="prev" href="${hrefForPage(pageNumber - 1)}">` : ''
+  const nextHead =
+    pageNumber < pageCount ? `<link rel="next" href="${hrefForPage(pageNumber + 1)}">` : ''
   const title = topicTitle(ctx, topic)
   const description = topicDescription(ctx, topic)
   const pageTitle = pageNumber === 1 ? title : `${title} - ${pageNumber}`
-  const alternates = alternateLinks((alternateCtx) => topicHref(alternateCtx, topic.kind, topic.slug, pageNumber), contexts)
+  const alternates = alternateLinks(
+    (alternateCtx) => topicHref(alternateCtx, topic.kind, topic.slug, pageNumber),
+    contexts,
+  )
   return pageDocument({
     body: `<header>
       ${returnToCatalogueLink(ctx)}
@@ -500,8 +556,11 @@ function topicPage(ctx: StaticContext, contexts: StaticContext[], topic: TopicPa
     canonicalHref: hrefForPage(pageNumber),
     description,
     extraHead: `${previousHead}${nextHead}${alternates ? `\n    ${alternates}` : ''}`,
-    footer: languageFooter(ctx, contexts, (alternateCtx) => topicHref(alternateCtx, topic.kind, topic.slug, pageNumber)),
+    footer: languageFooter(ctx, contexts, (alternateCtx) =>
+      topicHref(alternateCtx, topic.kind, topic.slug, pageNumber),
+    ),
     locale: ctx.locale,
+    dir: ctx.dir,
     title: pageTitle,
   })
 }
@@ -518,14 +577,18 @@ function detailRows(ctx: StaticContext, row: DownloadRow) {
     [ctx.t('details.platformName'), row.platform],
     [ctx.t('details.platformVersion'), row.platformVersion],
     [ctx.t('details.releaseDate'), formatDate(row.releaseDate, ctx.locale)],
-    [ctx.t('details.type'), row.type],
+    [ctx.t('details.linkType'), row.linkType],
+    [ctx.t('details.downloadType'), row.downloadType],
     [ctx.t('details.downloadId'), row.downloadId],
     [ctx.t('details.archiveIdentifier'), row.id],
   ]
 
   return details
     .filter(([, value]) => value !== undefined && value !== null && value !== '')
-    .map(([label, value]) => `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`)
+    .map(
+      ([label, value]) =>
+        `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`,
+    )
     .join('\n          ')
 }
 
@@ -569,7 +632,7 @@ function detailJsonLd(ctx: StaticContext, row: StaticDownloadRow) {
     applicationCategory: row.category || undefined,
     datePublished: row.releaseDate || undefined,
     description: descriptionForRow(row),
-    downloadUrl: row.httpUrl || undefined,
+    downloadUrl: row.fileUrl || undefined,
     fileSize: row.size ? formatBytes(row.size) : undefined,
     identifier: row.downloadId || row.id,
     name: titleForRow(row),
@@ -603,7 +666,7 @@ function detailPage(ctx: StaticContext, contexts: StaticContext[], row: StaticDo
       <section>
         <h2>${escapeHtml(ctx.t('details.downloads'))}</h2>
         <p class="actions">
-          <a href="${row.httpUrl}" rel="noreferrer" target="_blank">${escapeHtml(ctx.t('static.actions.downloadHttpArchive'))}</a>
+          <a href="${escapeHtml(row.fileUrl)}" rel="noreferrer" target="_blank">${escapeHtml(ctx.t('static.actions.downloadFile'))}</a>
           <a href="${row.torrentUrl}" rel="noreferrer" target="_blank">${escapeHtml(ctx.t('static.actions.downloadTorrent'))}</a>
           <a href="${row.archiveUrl}" rel="noreferrer" target="_blank">${escapeHtml(ctx.t('actions.internetArchive'))}</a>
         </p>
@@ -617,6 +680,7 @@ function detailPage(ctx: StaticContext, contexts: StaticContext[], row: StaticDo
     footer: languageFooter(ctx, contexts, (alternateCtx) => detailHref(alternateCtx, row)),
     jsonLd: detailJsonLd(ctx, row),
     locale: ctx.locale,
+    dir: ctx.dir,
     title: `${seoTitle} | ${ctx.t('static.meta.titleSuffix')}`,
   })
 }
@@ -634,13 +698,18 @@ async function loadDump() {
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch dump.json for static generation: ${response.status} ${response.statusText}`)
+    throw new Error(
+      `Failed to fetch dump.json for static generation: ${response.status} ${response.statusText}`,
+    )
   }
 
   return (await response.json()) as DumpFile
 }
 
-async function staticContext(locale: Locale, prefix: StaticContext['prefix']): Promise<StaticContext> {
+async function staticContext(
+  locale: Locale,
+  prefix: StaticContext['prefix'],
+): Promise<StaticContext> {
   const instance = i18next.createInstance()
 
   await instance.init({
@@ -653,6 +722,7 @@ async function staticContext(locale: Locale, prefix: StaticContext['prefix']): P
   })
 
   return {
+    dir: instance.dir(locale),
     locale,
     prefix,
     t: instance.getFixedT(locale),
@@ -670,7 +740,9 @@ function groupRows(rows: StaticDownloadRow[], valueForRow: (row: StaticDownloadR
   const groups = new Map<string, StaticDownloadRow[]>()
 
   for (const row of rows) {
-    for (const value of valueForRow(row).map((item) => item.trim()).filter(Boolean)) {
+    for (const value of valueForRow(row)
+      .map((item) => item.trim())
+      .filter(Boolean)) {
       const group = groups.get(value) ?? []
 
       group.push(row)
@@ -689,7 +761,8 @@ function buildTopicPages(rows: StaticDownloadRow[]) {
     values: (row: StaticDownloadRow) => string[]
   }> = [
     {
-      description: (value, count) => `${count} NVIDIA GPU archive downloads in the ${value} category.`,
+      description: (value, count) =>
+        `${count} NVIDIA GPU archive downloads in the ${value} category.`,
       kind: 'category',
       title: (value) => `NVIDIA GPU ${value} Downloads`,
       values: (row) => [row.category],
@@ -698,7 +771,7 @@ function buildTopicPages(rows: StaticDownloadRow[]) {
       description: (value, count) => `${count} NVIDIA GPU archive downloads for ${value}.`,
       kind: 'product-family',
       title: (value) => `NVIDIA ${value} Downloads`,
-      values: (row) => row.productFamilies.length > 0 ? row.productFamilies : [row.productFamily],
+      values: (row) => (row.productFamilies.length > 0 ? row.productFamilies : [row.productFamily]),
     },
     {
       description: (value, count) => `${count} NVIDIA GPU archive downloads for ${value}.`,
@@ -709,22 +782,28 @@ function buildTopicPages(rows: StaticDownloadRow[]) {
   ]
 
   return topicConfigs.flatMap((config) => {
-    return Array.from(groupRows(rows, config.values).entries()).map(([value, groupRowsForValue]) => {
-      const slug = slugPart(value)
+    return Array.from(groupRows(rows, config.values).entries()).map(
+      ([value, groupRowsForValue]) => {
+        const slug = slugPart(value)
 
-      return {
-        description: config.description(value, groupRowsForValue.length),
-        kind: config.kind,
-        label: value,
-        rows: groupRowsForValue,
-        slug,
-        title: config.title(value),
-      }
-    })
+        return {
+          description: config.description(value, groupRowsForValue.length),
+          kind: config.kind,
+          label: value,
+          rows: groupRowsForValue,
+          slug,
+          title: config.title(value),
+        }
+      },
+    )
   })
 }
 
-async function writeTopicPages(ctx: StaticContext, contexts: StaticContext[], topicPages: TopicPage[]) {
+async function writeTopicPages(
+  ctx: StaticContext,
+  contexts: StaticContext[],
+  topicPages: TopicPage[],
+) {
   const sitemapUrls: StaticPageUrl[] = []
 
   for (const topic of topicPages) {
@@ -734,7 +813,17 @@ async function writeTopicPages(ctx: StaticContext, contexts: StaticContext[], to
       const start = (pageNumber - 1) * catalogPageSize
       const href = topicHref(ctx, topic.kind, topic.slug, pageNumber)
 
-      await writePage(href, topicPage(ctx, contexts, topic, topic.rows.slice(start, start + catalogPageSize), pageNumber, pageCount))
+      await writePage(
+        href,
+        topicPage(
+          ctx,
+          contexts,
+          topic,
+          topic.rows.slice(start, start + catalogPageSize),
+          pageNumber,
+          pageCount,
+        ),
+      )
       sitemapUrls.push({
         changefreq: 'daily',
         priority: pageNumber === 1 ? 0.75 : 0.65,
@@ -793,6 +882,7 @@ async function writeNotFoundPage(ctx: StaticContext) {
       canonicalHref: '/404.html',
       description: ctx.t('static.meta.notFoundDescription'),
       locale: ctx.locale,
+      dir: ctx.dir,
       title: `${ctx.t('static.detail.notFoundTitle')} | ${ctx.t('static.meta.titleSuffix')}`,
     }),
   )
@@ -857,7 +947,11 @@ async function main() {
   logStage('Initializing locale contexts')
   const contexts = [
     await staticContext(defaultLocale, ''),
-    ...(await Promise.all(locales.filter((locale) => locale !== defaultLocale).map((locale) => staticContext(locale, locale)))),
+    ...(await Promise.all(
+      locales
+        .filter((locale) => locale !== defaultLocale)
+        .map((locale) => staticContext(locale, locale)),
+    )),
   ]
   const topicPageCount = topicPages.reduce(
     (count, topic) => count + Math.max(1, Math.ceil(topic.rows.length / catalogPageSize)),
@@ -869,9 +963,8 @@ async function main() {
   const sitemaps: LocaleSitemap[] = []
 
   for (const ctx of contexts) {
-    const sitemapUrls: StaticPageUrl[] = ctx.locale === defaultLocale
-      ? [{ changefreq: 'daily', priority: 1, url: '/' }]
-      : []
+    const sitemapUrls: StaticPageUrl[] =
+      ctx.locale === defaultLocale ? [{ changefreq: 'daily', priority: 1, url: '/' }] : []
 
     logStage(`[${ctx.locale}] Writing ${pageCount} catalogue pages`)
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
@@ -879,7 +972,10 @@ async function main() {
       const pageRows = rows.slice(start, start + catalogPageSize)
       const href = catalogHref(ctx, pageNumber)
 
-      await writePage(href, catalogPage(ctx, contexts, rows, pageRows, pageNumber, pageCount, topicPages))
+      await writePage(
+        href,
+        catalogPage(ctx, contexts, rows, pageRows, pageNumber, pageCount, topicPages),
+      )
       sitemapUrls.push({
         changefreq: 'daily',
         priority: pageNumber === 1 ? 0.9 : 0.8,
@@ -917,7 +1013,9 @@ async function main() {
 
   const sitemapUrlCount = sitemaps.reduce((count, sitemap) => count + sitemap.urls.length, 0)
 
-  logStage(`Writing sitemap index with ${sitemaps.length} language sitemaps and ${sitemapUrlCount} URLs`)
+  logStage(
+    `Writing sitemap index with ${sitemaps.length} language sitemaps and ${sitemapUrlCount} URLs`,
+  )
   await writeSitemaps(sitemaps)
   logStage('Writing robots.txt')
   await writeRobots()

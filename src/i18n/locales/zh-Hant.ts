@@ -9,7 +9,7 @@ export const zhHant = {
     copied: '已複製',
     details: '詳細資料',
     download: '下載',
-    downloadHttpArchive: '下載 HTTP 封存檔',
+    downloadFile: '下載檔案',
     downloadTorrent: '下載 Torrent',
     exportCsv: '匯出 CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const zhHant = {
   },
   static: {
     actions: {
-      downloadHttpArchive: '下載 HTTP 封存檔',
+      downloadFile: '下載檔案',
       downloadTorrent: '下載 Torrent',
       dynamicSearchApp: '動態搜尋應用程式',
       returnToCatalogue: '返回目錄',
@@ -108,8 +108,10 @@ export const zhHant = {
       languageVariants: '語言',
     },
     meta: {
-      catalogueDescription: 'NVIDIA GPU 驅動程式封存下載的靜態目錄第 {{page}} 頁，共 {{pageCount}} 頁。',
-      notFoundDescription: '頁面不存在。請瀏覽 NVIDIA GPU Driver Archive 目錄，或返回動態搜尋應用程式。',
+      catalogueDescription:
+        'NVIDIA GPU 驅動程式封存下載的靜態目錄第 {{page}} 頁，共 {{pageCount}} 頁。',
+      notFoundDescription:
+        '頁面不存在。請瀏覽 NVIDIA GPU Driver Archive 目錄，或返回動態搜尋應用程式。',
       titleSuffix: 'NVIDIA GPU 驅動程式封存',
       topicDescription: '{{value}} 的 {{count}} 個 NVIDIA GPU 封存下載項目。',
       topicDescriptionCategory: '{{value}} 類別中的 {{count}} 個 NVIDIA GPU 封存下載項目。',

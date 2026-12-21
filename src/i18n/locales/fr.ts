@@ -9,7 +9,7 @@ export const fr = {
     copied: 'Copié',
     details: 'Détails',
     download: 'Télécharger',
-    downloadHttpArchive: 'Télécharger l’archive HTTP',
+    downloadFile: 'Télécharger le fichier',
     downloadTorrent: 'Télécharger le torrent',
     exportCsv: 'Exporter CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const fr = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'Télécharger l’archive HTTP',
+      downloadFile: 'Télécharger le fichier',
       downloadTorrent: 'Télécharger le torrent',
       dynamicSearchApp: 'application de recherche dynamique',
       returnToCatalogue: 'Retour au catalogue',
@@ -108,11 +108,14 @@ export const fr = {
       languageVariants: 'Langues',
     },
     meta: {
-      catalogueDescription: 'Page statique {{page}} sur {{pageCount}} du catalogue de téléchargements NVIDIA GPU Driver Archive.',
-      notFoundDescription: 'Page introuvable. Parcourez le catalogue NVIDIA GPU Driver Archive ou revenez à l’application de recherche dynamique.',
+      catalogueDescription:
+        'Page statique {{page}} sur {{pageCount}} du catalogue de téléchargements NVIDIA GPU Driver Archive.',
+      notFoundDescription:
+        'Page introuvable. Parcourez le catalogue NVIDIA GPU Driver Archive ou revenez à l’application de recherche dynamique.',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{count}} téléchargements d’archives NVIDIA GPU pour {{value}}.',
-      topicDescriptionCategory: '{{count}} téléchargements d’archives NVIDIA GPU dans la catégorie {{value}}.',
+      topicDescriptionCategory:
+        '{{count}} téléchargements d’archives NVIDIA GPU dans la catégorie {{value}}.',
     },
     pagination: {
       label: 'Pages du catalogue',

@@ -51,7 +51,6 @@ export type DownloadRow = {
   name: string
   linkType: string
   downloadType: string
-  type: string
   filename: string
   filenames: string[]
   size: number
@@ -62,7 +61,7 @@ export type DownloadRow = {
   }>
   downloadId: string
   torrentUrl: string
-  httpUrl: string
+  fileUrl: string
   archiveUrl: string
   meta: EntryMeta
   zipContent: string[]

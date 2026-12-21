@@ -108,7 +108,11 @@ export function ChecksumsDialog({ row, onClose }: ChecksumsDialogProps) {
                         type="button"
                       >
                         <code>{checksum.value}</code>
-                        <span>{copiedFormat === checksum.format ? t('actions.copied') : t('actions.copy')}</span>
+                        <span>
+                          {copiedFormat === checksum.format
+                            ? t('actions.copied')
+                            : t('actions.copy')}
+                        </span>
                       </button>
                     </td>
                   </tr>

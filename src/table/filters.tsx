@@ -50,8 +50,8 @@ export const filterConfigs: FilterConfig[] = [
   },
   {
     key: 'linkType',
-    label: 'Type',
-    labelKey: 'table.columns.type',
+    label: 'Link Type',
+    labelKey: 'details.linkType',
     getValues: (row) => [row.linkType],
   },
 ]
@@ -142,7 +142,8 @@ export const buildFilterChips = (filters: MultiFiltersState): FilterChip[] => {
   })
 }
 
-export const appendSearchTerm = (current: string, next: string) => (current ? `${current},${next}` : next)
+export const appendSearchTerm = (current: string, next: string) =>
+  current ? `${current},${next}` : next
 
 const searchTerms = (search: string) => {
   const value = search.trim().toLowerCase()
@@ -184,7 +185,7 @@ export const rowMatchesSearch = (row: DownloadRow, search: string) => {
       row.platformVersion,
       row.releaseDate,
       row.category,
-      row.type,
+      row.downloadType,
       row.linkType,
       row.filename,
       row.downloadId,
@@ -234,13 +235,7 @@ export const tableFilterModelHasFilters = ({
 
 export const rowMatchesTableFilterModel = (
   row: DownloadRow,
-  {
-    filters,
-    globalSearch,
-    liveSearch,
-    searchScope,
-    textFilters,
-  }: TableFilterModel,
+  { filters, globalSearch, liveSearch, searchScope, textFilters }: TableFilterModel,
 ) => {
   if (!rowMatchesSearch(row, globalSearch)) {
     return false

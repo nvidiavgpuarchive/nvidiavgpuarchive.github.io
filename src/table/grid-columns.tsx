@@ -61,9 +61,15 @@ export const gridColumnOptions: GridColumnOption[] = [
   },
   {
     defaultVisible: false,
-    field: 'type',
-    label: 'Type',
-    labelKey: 'table.columns.type',
+    field: 'linkType',
+    label: 'Link Type',
+    labelKey: 'details.linkType',
+  },
+  {
+    defaultVisible: false,
+    field: 'downloadType',
+    label: 'Download Type',
+    labelKey: 'details.downloadType',
   },
 ]
 
@@ -162,12 +168,20 @@ export const createGridColumns = (
     valueFormatter: ({ value }) => formatReleaseDate(String(value ?? ''), locale),
   },
   {
-    field: 'type',
+    field: 'linkType',
     flex: 2,
-    headerName: t('table.columns.type'),
+    headerName: t('details.linkType'),
     hide: true,
     minWidth: 120,
-    tooltipField: 'type',
+    tooltipField: 'linkType',
+  },
+  {
+    field: 'downloadType',
+    flex: 2,
+    headerName: t('details.downloadType'),
+    hide: true,
+    minWidth: 120,
+    tooltipField: 'downloadType',
   },
   {
     cellRenderer: (params: ICellRendererParams<DownloadRow>) =>

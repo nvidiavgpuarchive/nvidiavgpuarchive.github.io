@@ -29,7 +29,8 @@ type TooltipProps = {
 export function Tooltip({ children, content, placement = 'top' }: TooltipProps) {
   const [open, setOpen] = useState(false)
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null)
-  const hasContent = typeof content === 'string' ? content.trim() !== '' : content !== null && content !== undefined
+  const hasContent =
+    typeof content === 'string' ? content.trim() !== '' : content !== null && content !== undefined
   const { context, floatingStyles, refs } = useFloating({
     middleware: [offset(7), flip(), shift({ padding: 8 })],
     onOpenChange: setOpen,

@@ -9,7 +9,7 @@ export const ko = {
     copied: '복사됨',
     details: '세부 정보',
     download: '다운로드',
-    downloadHttpArchive: 'HTTP 아카이브 다운로드',
+    downloadFile: '파일 다운로드',
     downloadTorrent: '토렌트 다운로드',
     exportCsv: 'CSV 내보내기',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const ko = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'HTTP 아카이브 다운로드',
+      downloadFile: '파일 다운로드',
       downloadTorrent: '토렌트 다운로드',
       dynamicSearchApp: '동적 검색 앱',
       returnToCatalogue: '카탈로그로 돌아가기',
@@ -108,8 +108,10 @@ export const ko = {
       languageVariants: '언어',
     },
     meta: {
-      catalogueDescription: 'NVIDIA GPU Driver Archive 다운로드 정적 카탈로그 {{page}} / {{pageCount}}.',
-      notFoundDescription: '페이지를 찾을 수 없습니다. NVIDIA GPU Driver Archive 카탈로그를 둘러보거나 동적 검색 앱으로 돌아가세요.',
+      catalogueDescription:
+        'NVIDIA GPU Driver Archive 다운로드 정적 카탈로그 {{page}} / {{pageCount}}.',
+      notFoundDescription:
+        '페이지를 찾을 수 없습니다. NVIDIA GPU Driver Archive 카탈로그를 둘러보거나 동적 검색 앱으로 돌아가세요.',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{value}}용 NVIDIA GPU 아카이브 다운로드 {{count}}개.',
       topicDescriptionCategory: '{{value}} 카테고리의 NVIDIA GPU 아카이브 다운로드 {{count}}개.',

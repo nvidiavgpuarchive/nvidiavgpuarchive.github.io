@@ -19,7 +19,10 @@ const formatBytes = (bytes: number) => {
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`
 }
 
-const progressLabel = (progress: LoadProgress, t: (key: string, options?: Record<string, string>) => string) => {
+const progressLabel = (
+  progress: LoadProgress,
+  t: (key: string, options?: Record<string, string>) => string,
+) => {
   if (progress.phase === 'metadata') {
     return t('loading.loadingDump')
   }

@@ -9,7 +9,7 @@ export const ptBR = {
     copied: 'Copiado',
     details: 'Detalhes',
     download: 'Baixar',
-    downloadHttpArchive: 'Baixar arquivo HTTP',
+    downloadFile: 'Baixar arquivo',
     downloadTorrent: 'Baixar torrent',
     exportCsv: 'Exportar CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const ptBR = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'Baixar arquivo HTTP',
+      downloadFile: 'Baixar arquivo',
       downloadTorrent: 'Baixar torrent',
       dynamicSearchApp: 'aplicativo de busca dinâmica',
       returnToCatalogue: 'Voltar ao catálogo',
@@ -108,8 +108,10 @@ export const ptBR = {
       languageVariants: 'Idiomas',
     },
     meta: {
-      catalogueDescription: 'Página estática {{page}} de {{pageCount}} do catálogo de downloads do NVIDIA GPU Driver Archive.',
-      notFoundDescription: 'Página não encontrada. Navegue pelo catálogo NVIDIA GPU Driver Archive ou volte para o aplicativo de busca dinâmica.',
+      catalogueDescription:
+        'Página estática {{page}} de {{pageCount}} do catálogo de downloads do NVIDIA GPU Driver Archive.',
+      notFoundDescription:
+        'Página não encontrada. Navegue pelo catálogo NVIDIA GPU Driver Archive ou volte para o aplicativo de busca dinâmica.',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{count}} downloads do arquivo NVIDIA GPU para {{value}}.',
       topicDescriptionCategory: '{{count}} downloads do arquivo NVIDIA GPU na categoria {{value}}.',

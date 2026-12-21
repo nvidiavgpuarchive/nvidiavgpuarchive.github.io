@@ -9,7 +9,7 @@ export const es = {
     copied: 'Copiado',
     details: 'Detalles',
     download: 'Descargar',
-    downloadHttpArchive: 'Descargar archivo HTTP',
+    downloadFile: 'Descargar archivo',
     downloadTorrent: 'Descargar torrent',
     exportCsv: 'Exportar CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const es = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'Descargar archivo HTTP',
+      downloadFile: 'Descargar archivo',
       downloadTorrent: 'Descargar torrent',
       dynamicSearchApp: 'aplicación de búsqueda dinámica',
       returnToCatalogue: 'Volver al catálogo',
@@ -108,11 +108,14 @@ export const es = {
       languageVariants: 'Idiomas',
     },
     meta: {
-      catalogueDescription: 'Página estática {{page}} de {{pageCount}} del catálogo de descargas del archivo de controladores NVIDIA GPU.',
-      notFoundDescription: 'Página no encontrada. Explora el catálogo NVIDIA GPU Driver Archive o vuelve a la aplicación de búsqueda dinámica.',
+      catalogueDescription:
+        'Página estática {{page}} de {{pageCount}} del catálogo de descargas del archivo de controladores NVIDIA GPU.',
+      notFoundDescription:
+        'Página no encontrada. Explora el catálogo NVIDIA GPU Driver Archive o vuelve a la aplicación de búsqueda dinámica.',
       titleSuffix: 'Archivo de controladores NVIDIA GPU',
       topicDescription: '{{count}} descargas del archivo NVIDIA GPU para {{value}}.',
-      topicDescriptionCategory: '{{count}} descargas del archivo NVIDIA GPU en la categoría {{value}}.',
+      topicDescriptionCategory:
+        '{{count}} descargas del archivo NVIDIA GPU en la categoría {{value}}.',
     },
     pagination: {
       label: 'Páginas del catálogo',

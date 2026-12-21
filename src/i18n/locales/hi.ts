@@ -9,7 +9,7 @@ export const hi = {
     copied: 'कॉपी हो गया',
     details: 'विवरण',
     download: 'डाउनलोड',
-    downloadHttpArchive: 'HTTP archive डाउनलोड करें',
+    downloadFile: 'फ़ाइल डाउनलोड करें',
     downloadTorrent: 'Torrent डाउनलोड करें',
     exportCsv: 'CSV निर्यात करें',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const hi = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'HTTP archive डाउनलोड करें',
+      downloadFile: 'फ़ाइल डाउनलोड करें',
       downloadTorrent: 'Torrent डाउनलोड करें',
       dynamicSearchApp: 'डायनामिक खोज ऐप',
       returnToCatalogue: 'कैटलॉग पर लौटें',
@@ -108,8 +108,10 @@ export const hi = {
       languageVariants: 'भाषाएँ',
     },
     meta: {
-      catalogueDescription: 'NVIDIA GPU Driver Archive डाउनलोड के लिए स्थिर कैटलॉग का {{page}} / {{pageCount}} पृष्ठ।',
-      notFoundDescription: 'पृष्ठ नहीं मिला। NVIDIA GPU Driver Archive कैटलॉग ब्राउज़ करें या डायनामिक खोज ऐप पर लौटें।',
+      catalogueDescription:
+        'NVIDIA GPU Driver Archive डाउनलोड के लिए स्थिर कैटलॉग का {{page}} / {{pageCount}} पृष्ठ।',
+      notFoundDescription:
+        'पृष्ठ नहीं मिला। NVIDIA GPU Driver Archive कैटलॉग ब्राउज़ करें या डायनामिक खोज ऐप पर लौटें।',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{value}} के लिए NVIDIA GPU आर्काइव डाउनलोड {{count}}.',
       topicDescriptionCategory: '{{value}} श्रेणी में NVIDIA GPU आर्काइव डाउनलोड {{count}}.',

@@ -9,7 +9,7 @@ export const ar = {
     copied: 'تم النسخ',
     details: 'التفاصيل',
     download: 'تنزيل',
-    downloadHttpArchive: 'تنزيل أرشيف HTTP',
+    downloadFile: 'تنزيل الملف',
     downloadTorrent: 'تنزيل التورنت',
     exportCsv: 'تصدير CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const ar = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'تنزيل أرشيف HTTP',
+      downloadFile: 'تنزيل الملف',
       downloadTorrent: 'تنزيل التورنت',
       dynamicSearchApp: 'تطبيق البحث الديناميكي',
       returnToCatalogue: 'العودة إلى الكتالوج',
@@ -108,8 +108,10 @@ export const ar = {
       languageVariants: 'اللغات',
     },
     meta: {
-      catalogueDescription: 'الصفحة الثابتة {{page}} من {{pageCount}} في كتالوج تنزيلات NVIDIA GPU Driver Archive.',
-      notFoundDescription: 'الصفحة غير موجودة. تصفح كتالوج NVIDIA GPU Driver Archive أو عد إلى تطبيق البحث الديناميكي.',
+      catalogueDescription:
+        'الصفحة الثابتة {{page}} من {{pageCount}} في كتالوج تنزيلات NVIDIA GPU Driver Archive.',
+      notFoundDescription:
+        'الصفحة غير موجودة. تصفح كتالوج NVIDIA GPU Driver Archive أو عد إلى تطبيق البحث الديناميكي.',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{count}} من تنزيلات أرشيف NVIDIA GPU لـ {{value}}.',
       topicDescriptionCategory: '{{count}} من تنزيلات أرشيف NVIDIA GPU ضمن فئة {{value}}.',

@@ -9,7 +9,7 @@ export const en = {
     copied: 'Copied',
     details: 'Details',
     download: 'Download',
-    downloadHttpArchive: 'Download HTTP archive',
+    downloadFile: 'Download file',
     downloadTorrent: 'Download Torrent',
     exportCsv: 'Export CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const en = {
   },
   static: {
     actions: {
-      downloadHttpArchive: 'Download HTTP Archive',
+      downloadFile: 'Download file',
       downloadTorrent: 'Download Torrent',
       dynamicSearchApp: 'dynamic search app',
       returnToCatalogue: 'Return to catalogue',
@@ -108,8 +108,10 @@ export const en = {
       languageVariants: 'Languages',
     },
     meta: {
-      catalogueDescription: 'Static catalogue page {{page}} of {{pageCount}} for NVIDIA GPU driver archive downloads.',
-      notFoundDescription: 'Page not found. Browse the NVIDIA GPU Driver Archive catalogue or return to the dynamic search app.',
+      catalogueDescription:
+        'Static catalogue page {{page}} of {{pageCount}} for NVIDIA GPU driver archive downloads.',
+      notFoundDescription:
+        'Page not found. Browse the NVIDIA GPU Driver Archive catalogue or return to the dynamic search app.',
       titleSuffix: 'NVIDIA GPU Driver Archive',
       topicDescription: '{{count}} NVIDIA GPU archive downloads for {{value}}.',
       topicDescriptionCategory: '{{count}} NVIDIA GPU archive downloads in the {{value}} category.',

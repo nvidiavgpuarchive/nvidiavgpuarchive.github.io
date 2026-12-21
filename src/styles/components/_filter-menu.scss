@@ -1,7 +1,7 @@
 .filter-menu {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 30;
   display: flex;
   align-items: flex-start;
@@ -29,7 +29,7 @@
   width: var(--filter-value-width);
   max-height: 312px;
   overflow-y: auto;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   transform: translateY(calc(var(--filter-menu-active-index, 0) * var(--filter-menu-field-height)));
 }
 
@@ -45,7 +45,7 @@
   background: #fff;
   color: var(--text-muted);
   font-size: var(--font-lg);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     background-color var(--motion-fast),
@@ -83,7 +83,7 @@
   background: #fff;
   color: var(--text-muted);
   font-size: var(--font-lg);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background-color var(--motion-fast);
 

@@ -65,12 +65,12 @@ export function DownloadActions({ row, onOpenPanel }: DownloadActionsProps) {
         )}
       </Tooltip>
 
-      <Tooltip content={t('actions.downloadHttpArchive')}>
+      <Tooltip content={t('actions.downloadFile')}>
         {(tooltipProps) => (
           <a
             {...tooltipProps}
             className="grid-download-button"
-            href={row.httpUrl}
+            href={row.fileUrl}
             onClick={(event) => event.stopPropagation()}
             rel="noreferrer"
             target="_blank"

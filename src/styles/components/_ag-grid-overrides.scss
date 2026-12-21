@@ -9,7 +9,7 @@
 
 .downloads-grid__last-updated {
   position: absolute;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 0;
   z-index: 2;
   display: flex;
@@ -76,17 +76,16 @@
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
-    padding-right: 10px;
+    padding-inline-end: 10px;
     box-sizing: border-box;
-    text-align: left;
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ag-cell {
     overflow: hidden;
-    padding-left: var(--table-cell-x);
-    padding-right: calc(var(--table-cell-x) + 10px);
+    padding-inline: var(--table-cell-x) calc(var(--table-cell-x) + 10px);
     color: #333;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -109,7 +108,7 @@
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
-    text-align: left;
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -121,7 +120,7 @@
   }
 
   .ag-cell[col-id='actions'] {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   .ag-cell[col-id='actions'] .ag-react-container {
@@ -189,9 +188,9 @@
     align-items: center;
     gap: 5px;
     min-height: 28px;
-    margin-right: 0;
-    padding-left: 22px;
-    border-left: 1px solid var(--border);
+    margin-inline-end: 0;
+    padding-inline-start: 22px;
+    border-inline-start: 1px solid var(--border);
     line-height: 32px;
   }
 
@@ -201,7 +200,7 @@
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    margin-left: 0;
+    margin-inline-start: 0;
     transform: translateX(-50%);
     white-space: nowrap;
   }
@@ -336,7 +335,7 @@
   background: #fff;
   color: var(--text-muted);
   font: 400 var(--font-md) / 1.2 var(--font-ui);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 

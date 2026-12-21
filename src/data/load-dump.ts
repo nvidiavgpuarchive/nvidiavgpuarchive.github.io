@@ -128,7 +128,11 @@ const deleteCachedDump = async (url: string) => {
   }
 }
 
-const readCachedDump = async (url: string, ttlMs: number, options: { ignoreTtl?: boolean } = {}) => {
+const readCachedDump = async (
+  url: string,
+  ttlMs: number,
+  options: { ignoreTtl?: boolean } = {},
+) => {
   if (!dumpCacheAvailable()) {
     return undefined
   }

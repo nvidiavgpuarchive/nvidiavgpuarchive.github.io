@@ -27,7 +27,7 @@ const menuFields: Array<{
   { filterKey: 'productFamilies', labelKey: 'table.columns.productFamily' },
   { labelKey: 'table.columns.productVersion', searchKey: 'productVersion' },
   { labelKey: 'table.columns.releaseDate', searchKey: 'releaseDate' },
-  { filterKey: 'linkType', labelKey: 'table.columns.type' },
+  { filterKey: 'linkType', labelKey: 'details.linkType' },
 ]
 
 type FiltersPanelProps = {
@@ -54,7 +54,10 @@ export function FiltersPanel({
   const { t } = useTranslation()
   const activeConfig = filterConfigs.find((config) => config.key === activeFilterKey)
   const activeFieldIndex = activeConfig
-    ? Math.max(0, menuFields.findIndex((field) => field.filterKey === activeConfig.key))
+    ? Math.max(
+        0,
+        menuFields.findIndex((field) => field.filterKey === activeConfig.key),
+      )
     : 0
 
   return (

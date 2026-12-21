@@ -6,7 +6,7 @@
 .column-menu {
   position: absolute;
   top: calc(100% + 4px);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 25;
   width: 224px;
   border: 1px solid var(--border);
@@ -27,7 +27,7 @@
   background: #fff;
   color: var(--text-muted);
   font-size: var(--font-lg);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background-color var(--motion-fast);
 

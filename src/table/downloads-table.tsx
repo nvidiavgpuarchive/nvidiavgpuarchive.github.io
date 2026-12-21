@@ -1,4 +1,9 @@
-import type { DoesExternalFilterPass, GridApi, GridReadyEvent, IsExternalFilterPresent } from 'ag-grid-community'
+import type {
+  DoesExternalFilterPass,
+  GridApi,
+  GridReadyEvent,
+  IsExternalFilterPresent,
+} from 'ag-grid-community'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { DownloadRow } from '../data/types'
@@ -42,7 +47,8 @@ const defaultVisibleColumns = Object.fromEntries(
 ) as Record<string, boolean>
 
 const csvColumnKeys = [
-  'type',
+  'linkType',
+  'downloadType',
   'name',
   'description',
   'category',
@@ -62,7 +68,8 @@ const csvHeaders: Record<string, string> = {
   productFamily: 'productFamilies',
   productVersion: 'version',
   releaseDate: 'releaseDate',
-  type: 'linkType',
+  linkType: 'linkType',
+  downloadType: 'downloadType',
 }
 
 const formatCsvReleaseDate = (date: string) => {
@@ -94,14 +101,18 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
   const [filterMenuOpen, setFilterMenuOpen] = useState(false)
   const [activeFilterKey, setActiveFilterKey] = useState<FilterKey | null>(null)
   const [columnMenuOpen, setColumnMenuOpen] = useState(false)
-  const [visibleColumns, setVisibleColumns] = useState<Record<string, boolean>>(defaultVisibleColumns)
+  const [visibleColumns, setVisibleColumns] =
+    useState<Record<string, boolean>>(defaultVisibleColumns)
   const [activeDialog, setActiveDialog] = useState<ActiveDialog | null>(null)
   const searchControlRef = useRef<HTMLFormElement>(null)
 
   const openActionPanel = useCallback((row: DownloadRow, panel: DownloadActionPanel) => {
     setActiveDialog({ panel, row })
   }, [])
-  const columnDefs = useMemo(() => createGridColumns(openActionPanel, t, i18n.language), [i18n.language, openActionPanel, t])
+  const columnDefs = useMemo(
+    () => createGridColumns(openActionPanel, t, i18n.language),
+    [i18n.language, openActionPanel, t],
+  )
   const columnOptions = useMemo(
     () =>
       gridColumnOptions.map((column) => ({
@@ -124,12 +135,16 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
   const filterModelRef = useRef(tableFilterModel)
 
   const activeFilterChips = useMemo(() => buildFilterChips(filters), [filters])
-  const hasActiveFilters = activeFilterChips.length > 0 || globalSearch !== '' || textFilters.length > 0
+  const hasActiveFilters =
+    activeFilterChips.length > 0 || globalSearch !== '' || textFilters.length > 0
   const hasClearableSearch = hasActiveFilters || searchInput !== ''
   const searchScopeLabel =
     searchScope === 'global'
       ? t('filters.global')
-      : t(textFilterConfigs.find((config) => config.key === searchScope)?.labelKey ?? 'filters.global')
+      : t(
+          textFilterConfigs.find((config) => config.key === searchScope)?.labelKey ??
+            'filters.global',
+        )
 
   const clearFilters = () => {
     setSearchInput('')
@@ -192,7 +207,10 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
     gridApiRef.current = event.api
 
     for (const column of gridColumnOptions) {
-      event.api.setColumnsVisible([String(column.field)], visibleColumns[String(column.field)] ?? column.defaultVisible)
+      event.api.setColumnsVisible(
+        [String(column.field)],
+        visibleColumns[String(column.field)] ?? column.defaultVisible,
+      )
     }
 
     event.api.onFilterChanged()
@@ -231,10 +249,6 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
           return String(value ?? '')
         }
 
-        if (columnId === 'type') {
-          return row.linkType
-        }
-
         if (columnId === 'name') {
           return typeof row.meta.name === 'string' ? row.meta.name : ''
         }
@@ -245,7 +259,8 @@ export function DownloadsTable({ rows, loading, lastUpdatedAt, onReload }: Downl
 
         return String(value ?? '')
       },
-      processHeaderCallback: ({ column }) => csvHeaders[column.getColId()] ?? column.getColDef().headerName ?? '',
+      processHeaderCallback: ({ column }) =>
+        csvHeaders[column.getColId()] ?? column.getColDef().headerName ?? '',
       skipColumnHeaders: false,
     })
   }

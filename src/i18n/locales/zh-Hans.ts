@@ -9,7 +9,7 @@ export const zhHans = {
     copied: '已复制',
     details: '详情',
     download: '下载',
-    downloadHttpArchive: '下载 HTTP 归档',
+    downloadFile: '下载文件',
     downloadTorrent: '下载种子',
     exportCsv: '导出 CSV',
     github: 'GitHub',
@@ -86,7 +86,7 @@ export const zhHans = {
   },
   static: {
     actions: {
-      downloadHttpArchive: '下载 HTTP 归档',
+      downloadFile: '下载文件',
       downloadTorrent: '下载种子',
       dynamicSearchApp: '动态搜索应用',
       returnToCatalogue: '返回目录',
@@ -108,7 +108,8 @@ export const zhHans = {
       languageVariants: '语言',
     },
     meta: {
-      catalogueDescription: 'NVIDIA GPU 驱动归档下载的静态目录第 {{page}} 页，共 {{pageCount}} 页。',
+      catalogueDescription:
+        'NVIDIA GPU 驱动归档下载的静态目录第 {{page}} 页，共 {{pageCount}} 页。',
       notFoundDescription: '页面不存在。请浏览 NVIDIA GPU 驱动归档目录，或返回动态搜索应用。',
       titleSuffix: 'NVIDIA GPU 驱动归档',
       topicDescription: '{{value}} 的 {{count}} 个 NVIDIA GPU 归档下载项。',
