@@ -2,12 +2,7 @@ import type { DownloadRow } from '../data/types'
 
 export type FilterKey = 'category' | 'productFamilies' | 'linkType'
 export type TextFilterKey =
-  | 'description'
-  | 'name'
-  | 'platform'
-  | 'platformVersion'
-  | 'productVersion'
-  | 'releaseDate'
+  'description' | 'name' | 'platform' | 'platformVersion' | 'productVersion' | 'releaseDate'
 export type SearchScopeKey = 'global' | TextFilterKey
 export type TextFilter = {
   key: TextFilterKey

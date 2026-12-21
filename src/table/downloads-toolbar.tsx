@@ -4,7 +4,7 @@ import { Download, GitPullRequest, Languages, SlidersHorizontal, X } from 'lucid
 import { ColumnVisibilityMenu } from '../ui/column-visibility-menu'
 import { FiltersPanel } from '../ui/filters-panel'
 import { Tooltip } from '../ui/tooltip'
-import { defaultLocale, locales, type Locale } from '../i18n/resources'
+import { defaultLocale, locales, type Locale } from '../i18n/locales'
 import {
   type FilterChip,
   type FilterKey,

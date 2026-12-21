@@ -6,6 +6,7 @@ import type {
 } from 'ag-grid-community'
 import { AgGridReact } from 'ag-grid-react'
 import { useTranslation } from 'react-i18next'
+import { gridTheme } from './grid-setup'
 import type { DownloadRow } from '../data/types'
 
 type DownloadsGridProps = {
@@ -46,7 +47,7 @@ export function DownloadsGrid({
     <section aria-label="Downloads table" className="downloads-grid-shell">
       <AgGridReact<DownloadRow>
         animateRows={false}
-        className="ag-theme-quartz downloads-grid"
+        className="downloads-grid"
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
         enableRtl={rtl}
@@ -74,7 +75,7 @@ export function DownloadsGrid({
         rowHeight={34}
         suppressCellFocus
         suppressDragLeaveHidesColumns
-        theme="legacy"
+        theme={gridTheme}
         tooltipHideDelay={10000}
         tooltipInteraction
         tooltipMouseTrack

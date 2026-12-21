@@ -1,3 +1,4 @@
+// Every translation, for the static page generator (the app loads them one at a time).
 import { ar } from './locales/ar'
 import { de } from './locales/de'
 import { en } from './locales/en'
@@ -10,22 +11,7 @@ import { ptBR } from './locales/pt-BR'
 import { zhHans } from './locales/zh-Hans'
 import { zhHant } from './locales/zh-Hant'
 
-export const locales = [
-  'en',
-  'zh-Hans',
-  'zh-Hant',
-  'es',
-  'fr',
-  'de',
-  'pt-BR',
-  'ja',
-  'ko',
-  'ar',
-  'hi',
-] as const
-export type Locale = (typeof locales)[number]
-
-export const defaultLocale: Locale = 'en'
+export { defaultLocale, locales, type Locale } from './locales'
 
 export const resources = {
   ar: {

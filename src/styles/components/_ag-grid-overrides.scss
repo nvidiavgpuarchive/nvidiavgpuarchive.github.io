@@ -22,28 +22,7 @@
   white-space: nowrap;
 }
 
-.downloads-grid.ag-theme-quartz {
-  --ag-font-family: var(--font-ui);
-  --ag-font-size: var(--font-md);
-  --ag-background-color: #fff;
-  --ag-foreground-color: var(--text);
-  --ag-border-color: var(--border);
-  --ag-secondary-border-color: var(--border);
-  --ag-header-background-color: #fff;
-  --ag-header-text-color: var(--text);
-  --ag-row-hover-color: #f4f4f4;
-  --ag-selected-row-background-color: #edf7dc;
-  --ag-odd-row-background-color: #fff;
-  --ag-control-panel-background-color: #fff;
-  --ag-input-focus-border-color: var(--nv-green);
-  --ag-accent-color: var(--nv-green);
-  --ag-wrapper-border-radius: 0;
-  --ag-cell-horizontal-padding: var(--table-cell-x);
-  --ag-header-column-separator-display: none;
-  --ag-row-border-style: solid;
-  --ag-row-border-width: 1px;
-  --ag-row-border-color: var(--border);
-
+.downloads-grid {
   width: 100%;
   height: 100%;
   color: var(--text);
@@ -91,16 +70,7 @@
     white-space: nowrap;
   }
 
-  .ag-cell-wrapper {
-    height: 100%;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  .ag-cell-value,
-  .ag-group-value {
+  .ag-cell-value {
     display: flex;
     align-items: center;
     height: 100%;
@@ -121,13 +91,6 @@
 
   .ag-cell[col-id='actions'] {
     padding-inline-start: 0;
-  }
-
-  .ag-cell[col-id='actions'] .ag-react-container {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    width: 100%;
   }
 
   .ag-row {
@@ -158,7 +121,22 @@
     font-size: var(--font-md);
   }
 
-  .ag-paging-panel > * {
+  // AG Grid 37 wraps the pagination items in .ag-paging-panel-content, with a
+  // layout of its own: page size, then row count, with the page buttons
+  // centred in the bar (positioned against .ag-paging-panel).
+  .ag-paging-panel-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 22px;
+    height: 100%;
+  }
+
+  .ag-paging-panel > *,
+  .ag-paging-panel-content > * {
+    order: 0;
     margin: 0;
   }
 

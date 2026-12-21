@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { LoadProgress } from '../data/load-data'
@@ -19,10 +20,7 @@ const formatBytes = (bytes: number) => {
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`
 }
 
-const progressLabel = (
-  progress: LoadProgress,
-  t: (key: string, options?: Record<string, string>) => string,
-) =>
+const progressLabel = (progress: LoadProgress, t: TFunction) =>
   progress.phase === 'parsing'
     ? t('loading.parsingDump')
     : t('loading.loadingDumpBytes', {
