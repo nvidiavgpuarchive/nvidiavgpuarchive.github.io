@@ -10,7 +10,12 @@ html {
   line-height: 1.35;
 }
 
+// The page is one screen tall: the introduction (written into index.html at
+// build time) on top, the app below it, its grid scrolling inside.
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
   margin: 0;
 }
 
@@ -35,14 +40,47 @@ pre {
 }
 
 #root {
-  min-height: 100vh;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .downloads-page {
-  height: 100vh;
+  height: 100%;
   min-width: 736px;
   display: flex;
   flex-direction: column;
   padding: 0 8px;
   overflow: hidden;
+}
+
+.site-intro {
+  flex: 0 0 auto;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+
+  h1 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: var(--font-lg);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  details {
+    margin-top: 4px;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  ul {
+    max-height: 30vh;
+    margin: 4px 0 0;
+    overflow: auto;
+  }
 }

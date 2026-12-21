@@ -34,7 +34,12 @@ export async function createContext(locale: Locale): Promise<StaticContext> {
   }
 }
 
-export type StaticRow = DownloadRow & { slug: string }
+export type StaticRow = DownloadRow & {
+  // The page's URL segment, from the file name (stable across re-uploads).
+  slug: string
+  // The page title: the description, made unique with version or file name.
+  title: string
+}
 
 export type TopicKind = 'category' | 'platform' | 'product-family'
 
@@ -59,6 +64,11 @@ export const topicHref = (ctx: StaticContext, topic: Topic, page = 1) =>
 
 export const detailHref = (ctx: StaticContext, row: StaticRow) =>
   `/downloads${localePath(ctx)}/${row.slug}/`
+
+// Only English detail pages are indexed: the other languages only translate
+// the labels around NVIDIA's English data, so search engines would see 11
+// near-identical copies of each page.
+export const isIndexedDetail = (ctx: StaticContext) => ctx.prefix === ''
 
 export const slugPart = (value: string) =>
   value

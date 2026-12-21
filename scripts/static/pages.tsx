@@ -6,6 +6,7 @@ import {
   absoluteUrl,
   catalogHref,
   detailHref,
+  isIndexedDetail,
   topicHref,
   type StaticContext,
   type StaticRow,
@@ -60,7 +61,8 @@ type DocumentProps = {
   canonicalHref: string
   head?: ReactNode
   jsonLd?: unknown
-  generatedAt: string
+  // Kept out of search results (still followed for links).
+  noindex?: boolean
   children: ReactNode
 }
 
@@ -73,7 +75,7 @@ function Document({
   canonicalHref,
   head,
   jsonLd,
-  generatedAt,
+  noindex = false,
   children,
 }: DocumentProps) {
   const canonicalUrl = absoluteUrl(canonicalHref)
@@ -85,7 +87,8 @@ function Document({
         <meta content="width=device-width, initial-scale=1.0" name="viewport" />
         <title>{title}</title>
         <meta content={description} name="description" />
-        <meta content={generatedAt} name="last-modified" />
+        {noindex ? <meta content="noindex, follow" name="robots" /> : null}
+        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
         <meta content={title} property="og:title" />
         <meta content={description} property="og:description" />
         <meta content="website" property="og:type" />
@@ -96,7 +99,7 @@ function Document({
         <link href={canonicalUrl} rel="canonical" />
         <link href="/catalog/" rel="contents" />
         {head}
-        {pathFor
+        {pathFor && !noindex
           ? [
               ...contexts.map((alternate) => (
                 <link
@@ -304,7 +307,6 @@ export function CatalogPage(props: {
       contexts={contexts}
       ctx={ctx}
       description={ctx.t('static.meta.catalogueDescription', { page, pageCount })}
-      generatedAt={generatedAt}
       head={<PrevNextLinks hrefFor={hrefFor} page={page} pageCount={pageCount} />}
       pathFor={(alternate) => catalogHref(alternate, page)}
       title={page === 1 ? title : `${title} - ${page}`}
@@ -382,7 +384,6 @@ export function TopicPage(props: {
       contexts={contexts}
       ctx={ctx}
       description={description}
-      generatedAt={generatedAt}
       head={<PrevNextLinks hrefFor={hrefFor} page={page} pageCount={pageCount} />}
       pathFor={(alternate) => topicHref(alternate, topic, page)}
       title={page === 1 ? title : `${title} - ${page}`}
@@ -410,19 +411,6 @@ export function TopicPage(props: {
 
 // Download detail pages
 // ---------------------
-
-const seoTitle = (ctx: StaticContext, row: StaticRow) =>
-  [
-    'NVIDIA',
-    row.productFamily || row.name,
-    row.productVersion,
-    row.platform,
-    row.platformVersion,
-    row.downloadType || ctx.t('details.type'),
-    ctx.t('actions.download'),
-  ]
-    .filter(Boolean)
-    .join(' ')
 
 const summaryOf = (row: StaticRow) =>
   [
@@ -471,7 +459,6 @@ export function DetailPage({
       contexts={contexts}
       ctx={ctx}
       description={summaryOf(row)}
-      generatedAt={generatedAt}
       jsonLd={{
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -481,20 +468,21 @@ export function DetailPage({
         downloadUrl: row.fileUrl,
         fileSize: row.size ? formatBytes(row.size) : undefined,
         identifier: row.downloadId || row.id,
-        name: titleOf(row),
+        name: row.title,
         operatingSystem: [row.platform, row.platformVersion].filter(Boolean).join(' ') || undefined,
         sameAs: row.archiveUrl,
         softwareVersion: row.productVersion || undefined,
         url: absoluteUrl(href),
       }}
+      noindex={!isIndexedDetail(ctx)}
       pathFor={(alternate) => detailHref(alternate, row)}
-      title={`${seoTitle(ctx, row)} | ${ctx.t('static.meta.titleSuffix')}`}
+      title={`${row.title} | ${ctx.t('static.meta.titleSuffix')}`}
     >
       <header>
         <p>
           <a href={catalogHref(ctx)}>{ctx.t('static.actions.returnToCatalogue')}</a>
         </p>
-        <h1>{titleOf(row)}</h1>
+        <h1>{row.title}</h1>
         <SnapshotNotice
           ctx={ctx}
           generatedAt={generatedAt}
@@ -564,7 +552,7 @@ export function DetailPage({
 // 404
 // ---
 
-export function NotFoundPage({ ctx, generatedAt }: { ctx: StaticContext; generatedAt: string }) {
+export function NotFoundPage({ ctx }: { ctx: StaticContext }) {
   const title = ctx.t('static.detail.notFoundTitle')
 
   return (
@@ -572,7 +560,6 @@ export function NotFoundPage({ ctx, generatedAt }: { ctx: StaticContext; generat
       canonicalHref="/404.html"
       ctx={ctx}
       description={ctx.t('static.meta.notFoundDescription')}
-      generatedAt={generatedAt}
       title={`${title} | ${ctx.t('static.meta.titleSuffix')}`}
     >
       <header>
@@ -595,5 +582,55 @@ export function NotFoundPage({ ctx, generatedAt }: { ctx: StaticContext; generat
         </p>
       </main>
     </Document>
+  )
+}
+
+// The app's home page (/) is a JavaScript app; this part of it is in the HTML
+// itself, so search engines and visitors without JavaScript see what the
+// site is and where to go.
+export function HomeIntro({
+  ctx,
+  rows,
+  topics,
+}: {
+  ctx: StaticContext
+  rows: StaticRow[]
+  topics: Topic[]
+}) {
+  const categories = topics
+    .filter((topic) => topic.kind === 'category')
+    .sort((a, b) => b.rows.length - a.rows.length)
+  const oldest = rows.reduce(
+    (year, row) => (row.releaseDate && row.releaseDate < year ? row.releaseDate : year),
+    '9999',
+  )
+
+  return (
+    <header className="site-intro">
+      <h1>NVIDIA GPU Driver Archive</h1>
+      <p>
+        {rows.length.toLocaleString('en')} NVIDIA vGPU, data center and cloud gaming driver packages
+        and tools released since {oldest.slice(0, 4)}, preserved on the Internet Archive with their
+        checksums. Search them below, or <a href={catalogHref(ctx)}>browse the catalogue</a>:{' '}
+        {categories.map((topic, index) => (
+          <span key={topic.slug}>
+            {index > 0 ? ' · ' : null}
+            <a href={topicHref(ctx, topic)}>{topic.label}</a> ({topic.rows.length})
+          </span>
+        ))}
+        .
+      </p>
+      <details>
+        <summary>Newest releases</summary>
+        <ul>
+          {rows.slice(0, 10).map((row) => (
+            <li key={row.slug}>
+              <a href={detailHref(ctx, row)}>{row.title}</a> (
+              {formatDate(row.releaseDate, ctx.locale)})
+            </li>
+          ))}
+        </ul>
+      </details>
+    </header>
   )
 }

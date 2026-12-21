@@ -30,7 +30,22 @@ jobs:
       - run: npm ci
       - run: npm run lint:all
       - run: npm run format:check
+
+      # The live site's pages, to tell search engines only what this deploy changes.
+      - run: node scripts/indexnow.ts snapshot "$RUNNER_TEMP/live-sitemap.txt"
+
       - run: npm run build
+        env:
+          # Search console verification tags for the home page (repository variables).
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+
+      - run: node scripts/indexnow.ts changes "$RUNNER_TEMP/live-sitemap.txt" dist > indexnow-urls.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: indexnow-urls
+          path: indexnow-urls.txt
 
       - uses: actions/configure-pages@v6
 
@@ -47,3 +62,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    # After the new pages are live.
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/indexnow.ts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: indexnow-urls
+
+      - run: node scripts/indexnow.ts submit indexnow-urls.txt
